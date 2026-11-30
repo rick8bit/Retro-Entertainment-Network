@@ -529,5 +529,51 @@
     setInterval(updateRENClock, 1000);
   </script>
 
+  <!-- AUTOMATIC RICK8BIT VIDEO UPDATE -->
+
+  <script>
+    async function updateRick8bitVideo() {
+      try {
+        const response = await fetch(
+          "ren-tv.json?t=" + Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        const video = data.channels.find(
+          channel => channel.handle === "rick8bit"
+        );
+
+        if (!video || !/^[a-zA-Z0-9_-]{11}$/.test(video.video)) return;
+
+        const player = document.querySelector(
+          ".rick-video-frame iframe"
+        );
+
+        const link = document.querySelector(
+          ".rick-video-card a"
+        );
+
+        if (player) {
+          player.src =
+            "https://www.youtube.com/embed/" + video.video;
+        }
+
+        if (link) {
+          link.href =
+            "https://www.youtube.com/watch?v=" + video.video;
+        }
+
+      } catch (error) {
+        console.warn("Using backup Rick8bit video", error);
+      }
+    }
+
+    updateRick8bitVideo();
+  </script>
+
 </body>
 </html>
