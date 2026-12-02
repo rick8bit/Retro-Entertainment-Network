@@ -1,0 +1,826 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>REN RUMBLE | 2000–2010</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+.rumble {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px 12px;
+  color: white;
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+}
+
+.rumble-cover {
+  width: 180px;
+  max-width: 60%;
+}
+
+.rumble h1 {
+  color: white;
+  font-size: clamp(20px, 5vw, 36px);
+  line-height: 1.6;
+}
+
+.rumble h1 span {
+  color: #ff8800;
+}
+
+.rumble h2 {
+  font-size: 13px;
+  color: #ffcc00;
+  line-height: 1.8;
+}
+
+.rumble p {
+  font-size: 10px;
+  line-height: 2;
+}
+
+.rumble-tagline {
+  color: #00eaff;
+  font-size: 10px;
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+.rumble-panel {
+  background: #080818;
+  border: 2px solid #00eaff;
+  padding: 20px 12px;
+  margin: 20px auto;
+  border-radius: 6px;
+}
+
+.rumble select {
+  width: 100%;
+  max-width: 420px;
+  background: #111;
+  color: white;
+  border: 2px solid #ff00cc;
+  padding: 15px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  margin: 15px 0;
+}
+
+.rumble button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 16px 12px;
+  cursor: pointer;
+  border: 2px solid white;
+  border-radius: 4px;
+  color: white;
+}
+
+.rumble button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.start-button {
+  background: #006600;
+  box-shadow: 0 0 10px #39ff14;
+}
+
+.rumble-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: black;
+  border: 2px solid #ffcc00;
+  padding: 15px 8px;
+  margin-bottom: 15px;
+}
+
+.score-label {
+  font-size: 8px;
+  line-height: 1.8;
+  color: #ffcc00;
+}
+
+.score-number {
+  font-size: 24px;
+  color: #39ff14;
+  margin-top: 12px;
+}
+
+.rumble-ring {
+  background: linear-gradient(
+    #101025 0%,
+    #101025 60%,
+    #254d9b 60%,
+    #17356d 100%
+  );
+  border: 3px solid #777;
+  padding: 25px 8px;
+}
+
+.matchup {
+  display: grid;
+  grid-template-columns: 1fr 32px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.wrestler-card {
+  min-width: 0;
+}
+
+.portrait {
+  background: #000;
+  border: 2px solid #00eaff;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  color: #00eaff;
+}
+
+.wrestler-name {
+  font-size: 10px;
+  line-height: 1.8;
+  min-height: 45px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.wrestler-total {
+  color: #ffcc00;
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+.vs {
+  color: #ff8800;
+  font-size: 14px;
+}
+
+.answer-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.more-button {
+  background: #087b20;
+}
+
+.less-button {
+  background: #a00020;
+}
+
+.result-message {
+  color: #ffcc00;
+  line-height: 2;
+  font-size: 12px;
+  margin: 20px 0;
+}
+
+.rumble-back {
+  display: inline-block;
+  color: #00eaff;
+  font-size: 10px;
+  margin: 25px 0;
+  text-decoration: none;
+  line-height: 2;
+}
+
+.rumble [hidden] {
+  display: none !important;
+}
+
+.test-notice {
+  color: #aaa;
+  font-size: 8px !important;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="index.html">HOME</a>
+    <a href="rick8bit.html">RICK8BIT</a>
+    <a href="podcasts.html">PODCASTS</a>
+    <a href="watch.html">WATCH</a>
+    <a href="construction.html">NEWS</a>
+    <a href="games.html" class="active">GAMES</a>
+    <a href="construction.html">LINKS</a>
+  </nav>
+</header>
+
+<main class="rumble">
+
+  <img src="ren-rumble.png"
+       class="rumble-cover"
+       alt="REN Rumble">
+
+  <h1>REN <span>RUMBLE</span></h1>
+  <h2>2000–2010</h2>
+
+  <div class="rumble-tagline">
+    ENTER FIRST. CONQUER ALL.
+  </div>
+
+  <!-- WRESTLER SELECTION -->
+
+  <section id="setup" class="rumble-panel">
+
+    <h2>SELECT YOUR WRESTLER</h2>
+
+    <p>YOU ARE ENTERING AT #1</p>
+
+    <select id="wrestler-select"></select>
+
+    <p id="roster-progress"></p>
+
+    <button id="start-button"
+            class="start-button">
+      PRESS START
+    </button>
+
+    <p>HIGH SCORE: <span id="high-score">0</span></p>
+
+    <p>CAREER ELIMINATIONS:
+      <span id="career-score">0</span>
+    </p>
+
+    <p>ROSTER CYCLE:
+      <span id="cycle-number">1</span>
+    </p>
+
+    <p class="test-notice">
+      BETA VERSION — STATS SUBJECT TO VERIFICATION
+    </p>
+
+  </section>
+
+  <!-- GAMEPLAY -->
+
+  <section id="gameplay" hidden>
+
+    <div class="rumble-scoreboard">
+
+      <div>
+        <div class="score-label">
+          ELIMINATIONS
+        </div>
+        <div class="score-number"
+             id="eliminations">0</div>
+      </div>
+
+      <div>
+        <div class="score-label">
+          NEXT ENTRANT
+        </div>
+        <div class="score-number"
+             id="entrant">2</div>
+      </div>
+
+    </div>
+
+    <div class="rumble-ring">
+
+      <div class="matchup">
+
+        <div class="wrestler-card">
+
+          <div class="portrait"
+               id="player-portrait">?</div>
+
+          <div class="wrestler-name"
+               id="player-name"></div>
+
+          <div class="score-label">
+            YOUR TOTAL
+          </div>
+
+          <div class="wrestler-total">???</div>
+
+        </div>
+
+        <div class="vs">VS</div>
+
+        <div class="wrestler-card">
+
+          <div class="portrait"
+               id="opponent-portrait">?</div>
+
+          <div class="wrestler-name"
+               id="opponent-name"></div>
+
+          <div class="score-label">
+            THEIR TOTAL
+          </div>
+
+          <div class="wrestler-total"
+               id="opponent-total"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p>
+      DOES YOUR WRESTLER HAVE MORE OR LESS
+      RUMBLE ELIMINATIONS?
+    </p>
+
+    <div class="answer-buttons">
+
+      <button id="more-button"
+              class="more-button">
+        MORE
+      </button>
+
+      <button id="less-button"
+              class="less-button">
+        LESS
+      </button>
+
+    </div>
+
+    <div id="feedback"
+         class="result-message"
+         aria-live="polite"></div>
+
+  </section>
+
+  <!-- GAME OVER -->
+
+  <section id="game-over"
+           class="rumble-panel"
+           hidden>
+
+    <h2 id="result-title">GAME OVER</h2>
+
+    <p id="result-wrestler"></p>
+
+    <p>HISTORICAL ELIMINATIONS</p>
+
+    <div id="reveal-total"
+         class="score-number"></div>
+
+    <p>YOUR RUMBLE SCORE</p>
+
+    <div id="final-score"
+         class="score-number"></div>
+
+    <p id="result-reason"></p>
+
+    <p id="record-message"></p>
+
+    <button id="continue-button"
+            class="start-button">
+      CONTINUE
+    </button>
+
+  </section>
+
+  <!-- RULES -->
+
+  <section class="rumble-panel">
+
+    <h2>HOW TO PLAY</h2>
+
+    <p>
+      SELECT ONE WRESTLER FROM THE 2000–2010 ERA.
+    </p>
+
+    <p>
+      GUESS WHETHER YOUR WRESTLER HAS MORE
+      OR LESS TOTAL ROYAL RUMBLE ELIMINATIONS
+      THAN EACH OPPONENT.
+    </p>
+
+    <p>
+      CORRECT ANSWER = 1 ELIMINATION.
+    </p>
+
+    <p>
+      WRONG ANSWER = YOU ARE ELIMINATED.
+    </p>
+
+    <p>
+      EQUAL TOTALS = DOUBLE ELIMINATION.
+    </p>
+
+    <p>
+      ELIMINATE ALL 29 OPPONENTS TO WIN.
+    </p>
+
+    <p>
+      EACH WRESTLER CAN BE SELECTED ONCE
+      PER ROSTER CYCLE.
+    </p>
+
+  </section>
+
+  <a href="wrestling-games.html"
+     class="rumble-back">
+    RETURN TO WRESTLING GAMES
+  </a>
+
+</main>
+
+<footer>
+  <p>RETRO ENTERTAINMENT NETWORK</p>
+  <p>Moving Forward While Looking Back</p>
+</footer>
+
+<script>
+
+// PROVISIONAL ELIMINATION DATABASE
+
+const roster = [
+  ["Batista", 13],
+  ["Big Show", 19],
+  ["Billy Gunn", 3],
+  ["Booker T", 10],
+  ["Brock Lesnar", 4],
+  ["Carlito", 2],
+  ["Chris Benoit", 14],
+  ["Chris Jericho", 11],
+  ["Cody Rhodes", 2],
+  ["Edge", 16],
+  ["John Cena", 11],
+  ["Kane", 30],
+  ["Kurt Angle", 4],
+  ["Mr. Perfect", 1],
+  ["MVP", 1],
+  ["Randy Orton", 12],
+  ["Rey Mysterio", 10],
+  ["Ric Flair", 2],
+  ["Rikishi", 10],
+  ["Rob Van Dam", 9],
+  ["Shane McMahon", 1],
+  ["Shawn Michaels", 20],
+  ["Stone Cold", 10],
+  ["Ted DiBiase Jr.", 1],
+  ["The Rock", 7],
+  ["Triple H", 25],
+  ["Umaga", 1],
+  ["Undertaker", 26],
+  ["Vince McMahon", 0],
+  ["X-Pac", 1]
+].map(([name, total]) => ({name, total}));
+
+const $ = id => document.getElementById(id);
+
+const storageKey = "renRumbleBetaV1";
+
+let saved = {
+  used: [],
+  highScore: 0,
+  careerScore: 0,
+  cycle: 1
+};
+
+try {
+  const previous = JSON.parse(
+    localStorage.getItem(storageKey)
+  );
+
+  if (previous) {
+    saved = {...saved, ...previous};
+  }
+} catch (error) {
+  console.warn("Saved progress unavailable.");
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify(saved)
+    );
+  } catch (error) {
+    console.warn("Unable to save progress.");
+  }
+}
+
+let player = null;
+let opponents = [];
+let current = 0;
+let score = 0;
+let active = false;
+let busy = false;
+
+// RANDOMIZE OPPONENTS
+
+function shuffle(array) {
+
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+
+    const j = Math.floor(
+      Math.random() * (i + 1)
+    );
+
+    [result[i], result[j]] =
+      [result[j], result[i]];
+  }
+
+  return result;
+}
+
+// WRESTLER SELECTION
+
+function showSetup() {
+
+  active = false;
+  busy = false;
+
+  if (saved.used.length >= roster.length) {
+    saved.used = [];
+    saved.cycle++;
+    saveProgress();
+  }
+
+  $("setup").hidden = false;
+  $("gameplay").hidden = true;
+  $("game-over").hidden = true;
+
+  const select = $("wrestler-select");
+
+  select.innerHTML = "";
+
+  const placeholder =
+    document.createElement("option");
+
+  placeholder.value = "";
+  placeholder.textContent = "CHOOSE WRESTLER";
+  placeholder.disabled = true;
+  placeholder.selected = true;
+
+  select.appendChild(placeholder);
+
+  roster.forEach(wrestler => {
+
+    if (!saved.used.includes(wrestler.name)) {
+
+      const option =
+        document.createElement("option");
+
+      option.value = wrestler.name;
+      option.textContent = wrestler.name;
+
+      select.appendChild(option);
+    }
+
+  });
+
+  $("roster-progress").textContent =
+    (roster.length - saved.used.length) +
+    " OF 30 WRESTLERS AVAILABLE";
+
+  $("high-score").textContent =
+    saved.highScore;
+
+  $("career-score").textContent =
+    saved.careerScore;
+
+  $("cycle-number").textContent =
+    saved.cycle;
+
+  $("start-button").disabled = true;
+}
+
+$("wrestler-select").addEventListener(
+  "change",
+  () => {
+    $("start-button").disabled =
+      !$("wrestler-select").value;
+  }
+);
+
+// START RUMBLE
+
+function startRumble() {
+
+  player = roster.find(
+    wrestler =>
+      wrestler.name === $("wrestler-select").value
+  );
+
+  if (!player || saved.used.includes(player.name)) {
+    return;
+  }
+
+  saved.used.push(player.name);
+  saveProgress();
+
+  opponents = shuffle(
+    roster.filter(
+      wrestler => wrestler.name !== player.name
+    )
+  );
+
+  current = 0;
+  score = 0;
+  active = true;
+  busy = false;
+
+  $("setup").hidden = true;
+  $("game-over").hidden = true;
+  $("gameplay").hidden = false;
+
+  $("player-name").textContent = player.name;
+
+  $("player-portrait").textContent =
+    getInitials(player.name);
+
+  $("feedback").textContent = "";
+
+  showOpponent();
+}
+
+function getInitials(name) {
+  return name.split(" ")
+    .map(word => word[0])
+    .slice(0, 2)
+    .join("");
+}
+
+// DISPLAY NEXT OPPONENT
+
+function showOpponent() {
+
+  const opponent = opponents[current];
+
+  $("eliminations").textContent = score;
+
+  $("entrant").textContent = current + 2;
+
+  $("opponent-name").textContent =
+    opponent.name;
+
+  $("opponent-total").textContent =
+    opponent.total;
+
+  $("opponent-portrait").textContent =
+    getInitials(opponent.name);
+
+  $("more-button").disabled = false;
+  $("less-button").disabled = false;
+
+  busy = false;
+}
+
+// PROCESS ANSWER
+
+function answer(choice) {
+
+  if (!active || busy) return;
+
+  busy = true;
+
+  $("more-button").disabled = true;
+  $("less-button").disabled = true;
+
+  const opponent = opponents[current];
+
+  if (player.total === opponent.total) {
+
+    finishRumble(
+      "DOUBLE ELIMINATION",
+      "YOU AND " + opponent.name.toUpperCase() +
+      " BOTH HAD " + player.total +
+      " HISTORICAL ELIMINATIONS."
+    );
+
+    return;
+  }
+
+  const correct =
+    choice === "more"
+      ? player.total > opponent.total
+      : player.total < opponent.total;
+
+  if (!correct) {
+
+    finishRumble(
+      "YOU HAVE BEEN ELIMINATED",
+      opponent.name.toUpperCase() +
+      " ELIMINATED YOU."
+    );
+
+    return;
+  }
+
+  score++;
+  saved.careerScore++;
+  saveProgress();
+
+  $("eliminations").textContent = score;
+
+  $("feedback").textContent =
+    opponent.name.toUpperCase() +
+    " ELIMINATED!";
+
+  current++;
+
+  if (current === opponents.length) {
+
+    finishRumble(
+      "RUMBLE WINNER!",
+      "YOU CONQUERED ALL 29 OPPONENTS!"
+    );
+
+    return;
+  }
+
+  setTimeout(() => {
+
+    if (!active) return;
+
+    $("feedback").textContent = "";
+
+    showOpponent();
+
+  }, 850);
+}
+
+// FINISH RUMBLE
+
+function finishRumble(title, reason) {
+
+  active = false;
+  busy = false;
+
+  const newRecord = score > saved.highScore;
+
+  if (newRecord) {
+    saved.highScore = score;
+  }
+
+  saveProgress();
+
+  $("gameplay").hidden = true;
+  $("game-over").hidden = false;
+
+  $("result-title").textContent = title;
+
+  $("result-wrestler").textContent =
+    player.name.toUpperCase();
+
+  $("reveal-total").textContent =
+    player.total;
+
+  $("final-score").textContent = score;
+
+  $("result-reason").textContent = reason;
+
+  $("record-message").textContent =
+    newRecord ? "NEW HIGH SCORE!" : "";
+
+  $("game-over").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// BUTTON CONTROLS
+
+$("start-button").addEventListener(
+  "click", startRumble
+);
+
+$("more-button").addEventListener(
+  "click", () => answer("more")
+);
+
+$("less-button").addEventListener(
+  "click", () => answer("less")
+);
+
+$("continue-button").addEventListener(
+  "click", showSetup
+);
+
+showSetup();
+
+</script>
+
+</body>
+</html>
