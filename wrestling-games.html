@@ -2,135 +2,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-<title>REN | Retro Wrestling Games</title>
+  <title>Wrestling Games | Retro Entertainment Network</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta name="description"
+        content="Play Retro Wrestling Draft and REN Rumble featuring wrestling from 2000–2010.">
 
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #000;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-
-h1 {
-    font-family: 'Press Start 2P', cursive;
-    color: #ff00cc;
-    font-size: clamp(16px, 4vw, 28px);
-    line-height: 1.8;
-    text-shadow: 0 0 12px #ff00cc;
-    margin: 35px 15px 20px;
-}
-
-h2 {
-    font-family: 'Press Start 2P', cursive;
-    color: #00eaff;
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-.game-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 15px;
-}
-
-.game {
-    display: block;
-    width: 100%;
-    max-width: 480px;
-    text-decoration: none;
-}
-
-.game img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: transform 0.2s, filter 0.2s;
-}
-
-.game:hover img,
-.game:focus-visible img {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 15px #39ff14);
-}
-
-.game-title {
-    font-family: 'Press Start 2P', cursive;
-    color: #39ff14;
-    font-size: 11px;
-    line-height: 1.8;
-    margin-top: 15px;
-}
-
-.back {
-    display: inline-block;
-    color: #00eaff;
-    border: 2px solid #00eaff;
-    padding: 16px;
-    font-family: 'Press Start 2P', cursive;
-    font-size: 10px;
-    text-decoration: none;
-    margin: 20px;
-}
-
-.back:hover {
-    color: #ff00cc;
-    border-color: #ff00cc;
-}
-
-footer {
-    border-top: 2px solid #ff00cc;
-    padding: 25px 15px;
-    margin-top: 30px;
-    font-size: 12px;
-    color: #00eaff;
-}
-</style>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<h1>RETRO WRESTLING GAMES</h1>
-<h2>SELECT YOUR GAME</h2>
+  <!-- REN NAVIGATION -->
 
-<div class="game-grid">
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="rick8bit.html">RICK8BIT</a>
+      <a href="podcasts.html">PODCASTS</a>
+      <a href="watch.html">WATCH</a>
+      <a href="construction.html">NEWS</a>
+      <a href="games.html"
+         class="active">GAMES</a>
+      <a href="construction.html">LINKS</a>
+    </nav>
+  </header>
 
-    <a class="game" href="wrestling-draft.html">
-        <img src="wrestling-draft.png"
-             alt="Retro Wrestling Draft">
-        <div class="game-title">PRESS START</div>
-    </a>
+  <main>
 
-    <a class="game" href="ren-rumble.html">
-        <img src="ren-rumble.png"
-             alt="REN Rumble">
-        <div class="game-title">PRESS START</div>
-    </a>
+    <!-- WRESTLING GAMES HERO -->
 
-</div>
+    <section class="hero">
 
-<a class="back" href="games.html">
-    RETURN TO GAMES
-</a>
+      <img
+        src="REN-Wrestling-Games.png"
+        alt="REN Retro Wrestling Games"
+        class="ren-logo">
 
-<footer>
-    RETRO ENTERTAINMENT NETWORK
-    <p>Moving Forward While Looking Back</p>
-</footer>
+      <h1>REN RETRO WRESTLING GAMES</h1>
+
+      <div class="tagline">
+        <span class="tagline-forward">
+          Moving Forward
+        </span>
+
+        <span class="tagline-back">
+          While Looking Back
+        </span>
+      </div>
+
+    </section>
+
+    <!-- GAME SELECTION -->
+
+    <section class="channels">
+
+      <h2>SELECT YOUR GAME</h2>
+
+      <div class="tv-grid">
+
+        <!-- RETRO WRESTLING DRAFT -->
+
+        <a href="wrestling-draft.html"
+           class="tv-card"
+           aria-label="Retro Wrestling Draft">
+
+          <img
+            src="wrestling-draft.png"
+            alt="Retro Wrestling Draft 2000–2010">
+        </a>
+
+        <!-- REN RUMBLE -->
+
+        <a href="ren-rumble.html"
+           class="tv-card"
+           aria-label="REN Rumble">
+
+          <img
+            src="ren-rumble.png"
+            alt="REN Rumble 2000–2010">
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- REN TIME CIRCUITS FOOTER -->
+
+  <footer>
+
+    <section class="ren-time-circuits">
+
+      <h2>MOVING FORWARD WHILE LOOKING BACK</h2>
+
+      <div class="time-machine">
+
+        <!-- DESTINATION TIME -->
+
+        <div class="time-row destination">
+
+          <div class="time-heading">
+            DESTINATION TIME
+          </div>
+
+          <div class="time-display">
+
+            <div class="time-unit">
+              <span class="time-label">MONTH</span>
+              <span class="led-number">01</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">DAY</span>
+              <span class="led-number">01</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">YEAR</span>
+              <span class="led-number">1985</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">24 HR</span>
+              <span class="led-number">00:00</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PRESENT TIME -->
+
+        <div class="time-row present">
+
+          <div class="time-heading">
+            PRESENT TIME
+          </div>
+
+          <div class="time-display">
+
+            <div class="time-unit">
+              <span class="time-label">MONTH</span>
+              <span class="led-number"
+                    id="ren-month">--</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">DAY</span>
+              <span class="led-number"
+                    id="ren-day">--</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">YEAR</span>
+              <span class="led-number"
+                    id="ren-year">----</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">24 HR</span>
+              <span class="led-number"
+                    id="ren-clock">--:--</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </footer>
+
+  <!-- LIVE PRESENT TIME CLOCK -->
+
+  <script>
+    function updateRENClock() {
+      const now = new Date();
+
+      const pad = number =>
+        String(number).padStart(2, '0');
+
+      document.getElementById('ren-month').textContent =
+        pad(now.getMonth() + 1);
+
+      document.getElementById('ren-day').textContent =
+        pad(now.getDate());
+
+      document.getElementById('ren-year').textContent =
+        now.getFullYear();
+
+      document.getElementById('ren-clock').textContent =
+        pad(now.getHours()) + ':' +
+        pad(now.getMinutes());
+    }
+
+    updateRENClock();
+    setInterval(updateRENClock, 1000);
+  </script>
 
 </body>
 </html>
