@@ -1,0 +1,1419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Retro Wrestling | REN</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --pink: #ff00cc;
+      --cyan: #00eaff;
+      --green: #39ff14;
+      --gold: #ffdf00;
+    }
+
+    .wrestling-page {
+      max-width: 900px;
+      margin: auto;
+      padding: 25px 15px 60px;
+    }
+
+    .wrestling-logo {
+      display: block;
+      width: 320px;
+      max-width: 100%;
+      margin: 0 auto 25px;
+    }
+
+    .game-heading {
+      text-align: center;
+      color: var(--cyan);
+      text-shadow: 0 0 12px var(--cyan);
+      line-height: 1.8;
+    }
+
+    .game-tagline {
+      color: var(--pink);
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .game-panel {
+      background: #090914;
+      border: 2px solid var(--cyan);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 0 15px rgba(0,234,255,.2);
+    }
+
+    .game-panel h2 {
+      color: var(--cyan);
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .game-panel h3 {
+      color: var(--gold);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .game-panel label {
+      display: block;
+      color: var(--gold);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      line-height: 1.8;
+      margin-bottom: 10px;
+    }
+
+    .game-panel select,
+    .game-panel input {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      background: #000;
+      color: white;
+      border: 1px solid var(--cyan);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .game-panel select:focus,
+    .game-panel input:focus {
+      outline: 2px solid var(--pink);
+    }
+
+    #initials {
+      text-transform: uppercase;
+      text-align: center;
+      font-family: 'Press Start 2P', monospace;
+      letter-spacing: 8px;
+    }
+
+    .game-button {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      padding: 16px;
+      background: #180019;
+      color: var(--pink);
+      border: 2px solid var(--pink);
+      border-radius: 8px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      line-height: 1.8;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(255,0,204,.4);
+    }
+
+    .game-button:hover {
+      background: var(--pink);
+      color: #000;
+    }
+
+    .game-button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .game-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: white;
+      font-size: 14px;
+    }
+
+    .game-table th,
+    .game-table td {
+      padding: 12px 5px;
+      border-bottom: 1px solid #292940;
+      text-align: left;
+    }
+
+    .game-table th {
+      color: var(--cyan);
+    }
+
+    .game-table td:last-child,
+    .game-table th:last-child {
+      text-align: right;
+    }
+
+    .point-value {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .championship-panel {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(255,223,0,.2);
+    }
+
+    .championship-panel h2 {
+      color: var(--gold);
+    }
+
+    .championship-panel td:last-child {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .rules-text {
+      color: #ddd;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .wrestler-card {
+      background: #000;
+      border: 1px solid var(--pink);
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+    }
+
+    .wrestler-card h3 {
+      text-align: center;
+      color: var(--cyan);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #101020;
+      border: 1px solid #303050;
+      padding: 12px 4px;
+      border-radius: 6px;
+    }
+
+    .stat-label {
+      display: block;
+      color: #ccc;
+      font-size: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stat-number {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .wrestler-total {
+      text-align: center;
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: bold;
+      padding: 15px 0 5px;
+    }
+
+    .final-score {
+      color: var(--green);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 25px;
+      line-height: 1.8;
+      text-align: center;
+      margin: 25px 0;
+      text-shadow: 0 0 12px var(--green);
+    }
+
+    .earned-title {
+      color: var(--gold);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 13px;
+      line-height: 2;
+      text-align: center;
+      margin: 20px 0 30px;
+    }
+
+    .game-status {
+      color: var(--gold);
+      font-size: 13px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .back-link {
+      display: block;
+      color: var(--cyan);
+      text-align: center;
+      margin: 25px 0;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .game-panel {
+        padding: 14px;
+      }
+
+      .game-heading {
+        font-size: 18px;
+      }
+
+      .game-table {
+        font-size: 12px;
+      }
+
+      .final-score {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- REN NAVIGATION -->
+
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="index.html">HOME</a>
+      <a href="rick8bit.html">RICK8BIT</a>
+      <a href="podcasts.html">PODCASTS</a>
+      <a href="watch.html">WATCH</a>
+      <a href="construction.html">NEWS</a>
+      <a href="games.html" class="active">GAMES</a>
+      <a href="construction.html">LINKS</a>
+    </nav>
+  </header>
+
+  <main class="wrestling-page">
+
+    <!-- GAME LOGO -->
+
+    <img
+      src="REN-Wrestling-Games.png"
+      alt="REN Retro Wrestling Games"
+      class="wrestling-logo">
+
+    <h1 class="game-heading">
+      REN RETRO WRESTLING
+    </h1>
+
+    <p class="game-tagline">
+      DRAFT. COMPETE. BECOME A LEGEND.
+    </p>
+
+    <!-- DRAFT MENU -->
+
+    <section class="game-panel" id="draft-panel">
+
+      <h2>SELECT YOUR SEASON</h2>
+
+      <label for="year">SEASON YEAR</label>
+
+      <select id="year">
+        <option value="">Select Year</option>
+        <option value="2000">2000</option>
+        <option value="2001">2001</option>
+        <option value="2002">2002</option>
+        <option value="2003">2003</option>
+        <option value="2004">2004</option>
+        <option value="2005">2005</option>
+        <option value="2006">2006</option>
+        <option value="2007">2007</option>
+        <option value="2008">2008</option>
+        <option value="2009">2009</option>
+        <option value="2010">2010</option>
+      </select>
+
+      <h2>DRAFT YOUR SUPERSTARS</h2>
+
+      <label for="pick1">SUPERSTAR 01</label>
+      <select id="pick1" class="wrestler-pick" disabled>
+        <option value="">Select Wrestler</option>
+      </select>
+
+      <label for="pick2">SUPERSTAR 02</label>
+      <select id="pick2" class="wrestler-pick" disabled>
+        <option value="">Select Wrestler</option>
+      </select>
+
+      <label for="pick3">SUPERSTAR 03</label>
+      <select id="pick3" class="wrestler-pick" disabled>
+        <option value="">Select Wrestler</option>
+      </select>
+
+      <label for="pick4">SUPERSTAR 04</label>
+      <select id="pick4" class="wrestler-pick" disabled>
+        <option value="">Select Wrestler</option>
+      </select>
+
+      <label for="pick5">SUPERSTAR 05</label>
+      <select id="pick5" class="wrestler-pick" disabled>
+        <option value="">Select Wrestler</option>
+      </select>
+
+      <label for="initials">ENTER YOUR INITIALS</label>
+
+      <input
+        id="initials"
+        type="text"
+        maxlength="3"
+        placeholder="AAA"
+        autocomplete="off">
+
+      <button
+        id="start-game"
+        class="game-button"
+        disabled>
+        LOCK IN YOUR DRAFT
+      </button>
+
+      <p id="game-status" class="game-status" role="status">
+        Select your season to begin.
+      </p>
+
+    </section>
+
+    <!-- GAME RESULTS -->
+
+    <section class="game-panel" id="results-panel" hidden>
+
+      <h2>SEASON RESULTS</h2>
+
+      <p id="result-player" class="game-status"></p>
+
+      <div id="wrestler-results"></div>
+
+      <h2>FINAL TEAM SCORE</h2>
+
+      <div id="final-score" class="final-score"></div>
+
+      <div id="earned-title" class="earned-title"></div>
+
+      <button class="game-button" id="play-again">
+        PLAY AGAIN
+      </button>
+
+    </section>
+
+    <!-- SCORING CRITERIA -->
+
+    <section class="game-panel">
+
+      <h2>SCORING CRITERIA</h2>
+
+      <h3>MATCH POINTS</h3>
+
+      <table class="game-table">
+        <tbody>
+          <tr>
+            <td>Match Participation</td>
+            <td class="point-value">+1</td>
+          </tr>
+          <tr>
+            <td>Count-Out Victory</td>
+            <td class="point-value">+2</td>
+          </tr>
+          <tr>
+            <td>Disqualification Victory</td>
+            <td class="point-value">+3</td>
+          </tr>
+          <tr>
+            <td>Submission Victory</td>
+            <td class="point-value">+4</td>
+          </tr>
+          <tr>
+            <td>Pinfall Victory</td>
+            <td class="point-value">+5</td>
+          </tr>
+          <tr>
+            <td>Special Victory</td>
+            <td class="point-value">+5</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>CHAMPIONSHIP BONUSES</h3>
+
+      <table class="game-table">
+        <tbody>
+          <tr>
+            <td>Competing as Champion</td>
+            <td class="point-value">+10</td>
+          </tr>
+          <tr>
+            <td>Successful Title Defense</td>
+            <td class="point-value">+25</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="rules-text">
+        Points are cumulative across all eligible
+        matches during the selected calendar year.
+      </p>
+
+    </section>
+
+    <!-- CHAMPIONSHIP LADDER -->
+
+    <section class="game-panel championship-panel">
+
+      <h2>CHAMPIONSHIP LADDER</h2>
+
+      <table class="game-table">
+        <tbody>
+          <tr>
+            <td>World Champion</td>
+            <td>3,500+</td>
+          </tr>
+          <tr>
+            <td>Intercontinental Champion</td>
+            <td>3,000+</td>
+          </tr>
+          <tr>
+            <td>United States Champion</td>
+            <td>2,500+</td>
+          </tr>
+          <tr>
+            <td>Tag Team Champion</td>
+            <td>2,000+</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </section>
+
+    <!-- OFFICIAL RULES -->
+
+    <section class="game-panel">
+
+      <h2>OFFICIAL GAME RULES</h2>
+
+      <div class="rules-text">
+
+        <p>
+          Select one WWF/WWE season between
+          2000 and 2010 and draft five unique
+          wrestlers from the available roster.
+        </p>
+
+        <p>
+          Your team earns points based on actual
+          historical match results from January 1
+          through December 31 of that season,
+          using original air dates.
+        </p>
+
+        <h3>ELIGIBLE EVENTS</h3>
+
+        <ul>
+          <li>Monday Night RAW</li>
+          <li>SmackDown</li>
+          <li>WWE ECW</li>
+          <li>Saturday Night's Main Event</li>
+          <li>WWF/WWE Pay-Per-Views</li>
+        </ul>
+
+        <h3>EXCLUDED EVENTS</h3>
+
+        <ul>
+          <li>Sunday Night Heat</li>
+          <li>Velocity</li>
+          <li>Metal and Jakked</li>
+          <li>Superstars</li>
+          <li>House Shows</li>
+          <li>Dark Matches</li>
+        </ul>
+
+        <h3>SPECIAL VICTORIES</h3>
+
+        <p>
+          Victories earned through special match
+          stipulations, including Royal Rumbles,
+          battle royals, ladder retrievals,
+          cage escapes and tables matches,
+          earn five points.
+        </p>
+
+        <p>
+          Only one victory category is awarded
+          per match. A pinfall or submission
+          in a special match is scored according
+          to its actual finish.
+        </p>
+
+        <p>
+          Individual wrestler statistics and
+          season scores are revealed after
+          your draft is locked in.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- LEADERBOARD -->
+
+    <section class="game-panel championship-panel">
+
+      <h2>HIGH SCORES</h2>
+
+      <table class="game-table">
+        <thead>
+          <tr>
+            <th>RANK</th>
+            <th>PLAYER</th>
+            <th>YEAR</th>
+            <th>SCORE</th>
+          </tr>
+        </thead>
+
+        <tbody id="leaderboard">
+          <tr>
+            <td colspan="4">No scores recorded.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="game-status">
+        High scores are saved on this device.
+      </p>
+
+    </section>
+
+    <a href="games.html" class="back-link">
+      RETURN TO GAMES
+    </a>
+
+  </main>
+
+  <!-- REN TIME CIRCUITS FOOTER -->
+
+  <footer>
+
+    <section class="ren-time-circuits">
+
+      <h2>MOVING FORWARD WHILE LOOKING BACK</h2>
+
+      <div class="time-machine">
+
+        <div class="time-row destination">
+
+          <div class="time-heading">
+            DESTINATION TIME
+          </div>
+
+          <div class="time-display">
+
+            <div class="time-unit">
+              <span class="time-label">MONTH</span>
+              <span class="led-number">01</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">DAY</span>
+              <span class="led-number">01</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">YEAR</span>
+              <span class="led-number">1985</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">24 HR</span>
+              <span class="led-number">00:00</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="time-row present">
+
+          <div class="time-heading">
+            PRESENT TIME
+          </div>
+
+          <div class="time-display">
+
+            <div class="time-unit">
+              <span class="time-label">MONTH</span>
+              <span class="led-number" id="ren-month">--</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">DAY</span>
+              <span class="led-number" id="ren-day">--</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">YEAR</span>
+              <span class="led-number" id="ren-year">----</span>
+            </div>
+
+            <div class="time-unit">
+              <span class="time-label">24 HR</span>
+              <span class="led-number" id="ren-clock">--:--</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </footer>
+
+  <script>
+
+    /* REN LIVE CLOCK */
+
+    function updateRENClock() {
+      const now = new Date();
+
+      const pad = number =>
+        String(number).padStart(2, "0");
+
+      document.getElementById("ren-month").textContent =
+        pad(now.getMonth() + 1);
+
+      document.getElementById("ren-day").textContent =
+        pad(now.getDate());
+
+      document.getElementById("ren-year").textContent =
+        now.getFullYear();
+
+      document.getElementById("ren-clock").textContent =
+        pad(now.getHours()) + ":" + pad(now.getMinutes());
+    }
+
+    updateRENClock();
+    setInterval(updateRENClock, 1000);
+
+
+    /* WRESTLING GAME ENGINE */
+
+    const yearSelect = document.getElementById("year");
+
+    const picks = Array.from(
+      document.querySelectorAll(".wrestler-pick")
+    );
+
+    const initialsInput =
+      document.getElementById("initials");
+
+    const startButton =
+      document.getElementById("start-game");
+
+    const status =
+      document.getElementById("game-status");
+
+    let roster = [];
+    let activeYear = "";
+    let loadRequest = 0;
+
+
+    /* POINT VALUES */
+
+    const scoring = {
+      matches: 1,
+      countout: 2,
+      dq: 3,
+      submission: 4,
+      pinfall: 5,
+      special: 5,
+      champion: 10,
+      defenses: 25
+    };
+
+
+    /* CSV SPREADSHEET READER */
+
+    function parseCSV(csv) {
+
+      csv = csv.replace(/^\uFEFF/, "");
+
+      const rows = [];
+      let row = [];
+      let field = "";
+      let quoted = false;
+
+      for (let i = 0; i < csv.length; i++) {
+
+        const char = csv[i];
+
+        if (char === '"') {
+
+          if (quoted && csv[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            quoted = !quoted;
+          }
+
+        } else if (char === "," && !quoted) {
+
+          row.push(field.trim());
+          field = "";
+
+        } else if (
+          (char === "\n" || char === "\r") &&
+          !quoted
+        ) {
+
+          if (char === "\r" && csv[i + 1] === "\n") {
+            i++;
+          }
+
+          row.push(field.trim());
+
+          if (row.some(value => value !== "")) {
+            rows.push(row);
+          }
+
+          row = [];
+          field = "";
+
+        } else {
+
+          field += char;
+
+        }
+      }
+
+      if (quoted) {
+        throw new Error("Unclosed CSV quotation");
+      }
+
+      row.push(field.trim());
+
+      if (row.some(value => value !== "")) {
+        rows.push(row);
+      }
+
+      if (rows.length < 2) {
+        throw new Error("Empty CSV spreadsheet");
+      }
+
+      const headers = rows.shift().map(
+        header => header.trim().toLowerCase()
+      );
+
+      const requiredHeaders = [
+        "name",
+        "matches",
+        "wins",
+        "countout",
+        "dq",
+        "submission",
+        "pinfall",
+        "special",
+        "champion",
+        "defenses"
+      ];
+
+      if (
+        new Set(headers).size !== headers.length ||
+        !requiredHeaders.every(
+          header => headers.includes(header)
+        )
+      ) {
+        throw new Error("Missing or duplicate CSV columns");
+      }
+
+      return rows.map((values, index) => {
+
+        if (values.length !== headers.length) {
+          throw new Error(
+            "Invalid CSV row " + (index + 2)
+          );
+        }
+
+        const wrestler = {};
+
+        requiredHeaders.forEach(key => {
+
+          const value = values[headers.indexOf(key)];
+
+          if (key === "name") {
+
+            wrestler[key] = value.trim();
+
+          } else {
+
+            if (!/^\d+$/.test(value)) {
+              throw new Error(
+                "Invalid " + key +
+                " in CSV row " + (index + 2)
+              );
+            }
+
+            wrestler[key] = Number(value);
+          }
+
+        });
+
+        return wrestler;
+      });
+    }
+
+
+    /* SEASON DATA */
+
+    async function loadSeason() {
+
+      const request = ++loadRequest;
+      const year = yearSelect.value;
+
+      activeYear = "";
+      roster = [];
+
+      startButton.disabled = true;
+
+      picks.forEach(pick => {
+        pick.innerHTML =
+          '<option value="">Select Wrestler</option>';
+
+        pick.disabled = true;
+      });
+
+      if (!year) {
+        status.textContent = "Select your season to begin.";
+        return;
+      }
+
+      status.textContent = "Loading " + year + " roster...";
+
+      try {
+
+        const response = await fetch(
+          "wrestling-data/" + year + ".csv",
+          { cache: "no-store" }
+        );
+
+        if (request !== loadRequest) return;
+
+        if (response.status === 404) {
+
+          status.textContent =
+            year + " season data is not available yet. Coming soon!";
+
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Season unavailable");
+        }
+
+        const csv = await response.text();
+
+        if (request !== loadRequest) return;
+
+        const wrestlers = parseCSV(csv);
+
+        if (
+          wrestlers.length < 5 ||
+          wrestlers.length > 30
+        ) {
+          throw new Error("Invalid roster size");
+        }
+
+        const names = new Set();
+
+        for (const wrestler of wrestlers) {
+
+          const normalizedName =
+            wrestler.name.trim().toLowerCase();
+
+          if (
+            !normalizedName ||
+            names.has(normalizedName)
+          ) {
+            throw new Error("Invalid or duplicate wrestler");
+          }
+
+          names.add(normalizedName);
+
+          for (const key of Object.keys(scoring)) {
+
+            if (
+              !Number.isSafeInteger(wrestler[key]) ||
+              wrestler[key] < 0
+            ) {
+              throw new Error(
+                "Incomplete statistics: " + wrestler.name
+              );
+            }
+          }
+
+          if (
+            !Number.isSafeInteger(wrestler.wins) ||
+            wrestler.wins < 0 ||
+            wrestler.wins > wrestler.matches ||
+            wrestler.champion > wrestler.matches ||
+            wrestler.defenses > wrestler.champion ||
+            wrestler.pinfall +
+            wrestler.submission +
+            wrestler.dq +
+            wrestler.countout +
+            wrestler.special > wrestler.wins
+          ) {
+            throw new Error(
+              "Invalid statistics: " + wrestler.name
+            );
+          }
+        }
+
+        roster = wrestlers.sort(
+          (a, b) => a.name.localeCompare(b.name)
+        );
+
+        activeYear = year;
+
+        picks.forEach(pick => {
+
+          roster.forEach(wrestler => {
+
+            const option =
+              document.createElement("option");
+
+            option.value = wrestler.name;
+            option.textContent = wrestler.name;
+
+            pick.appendChild(option);
+          });
+
+          pick.disabled = false;
+        });
+
+        status.textContent =
+          roster.length +
+          " superstars available. Draft five unique wrestlers.";
+
+        validateDraft();
+
+      } catch (error) {
+
+        if (request !== loadRequest) return;
+
+        console.error("REN season loading error:", error);
+
+        status.textContent =
+          "Unable to load the " + year +
+          " season. Please try again later.";
+      }
+    }
+
+    yearSelect.addEventListener("change", loadSeason);
+
+
+    /* PREVENT DUPLICATE PICKS */
+
+    function validateDraft() {
+
+      const selected = picks.map(pick => pick.value);
+
+      picks.forEach(pick => {
+
+        Array.from(pick.options).forEach(option => {
+
+          option.disabled =
+            option.value !== "" &&
+            option.value !== pick.value &&
+            selected.includes(option.value);
+
+        });
+      });
+
+      const complete =
+        activeYear === yearSelect.value &&
+        activeYear !== "" &&
+        selected.every(value => value !== "") &&
+        new Set(selected).size === 5 &&
+        /^[A-Z0-9]{3}$/.test(initialsInput.value);
+
+      startButton.disabled = !complete;
+    }
+
+    picks.forEach(pick => {
+      pick.addEventListener("change", validateDraft);
+    });
+
+    initialsInput.addEventListener("input", () => {
+
+      initialsInput.value = initialsInput.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 3);
+
+      validateDraft();
+    });
+
+
+    /* CALCULATE SEASON POINTS */
+
+    function calculatePoints(wrestler) {
+
+      return Object.keys(scoring).reduce(
+        (total, key) =>
+          total + wrestler[key] * scoring[key],
+        0
+      );
+    }
+
+
+    /* CHAMPIONSHIP RANK */
+
+    function getChampionship(points) {
+
+      if (points >= 3500)
+        return "WORLD CHAMPION";
+
+      if (points >= 3000)
+        return "INTERCONTINENTAL CHAMPION";
+
+      if (points >= 2500)
+        return "UNITED STATES CHAMPION";
+
+      if (points >= 2000)
+        return "TAG TEAM CHAMPION";
+
+      return "CHAMPIONSHIP CONTENDER";
+    }
+
+
+    /* WRESTLER STAT CARDS */
+
+    function createStatCard(wrestler) {
+
+      const card = document.createElement("article");
+
+      card.className = "wrestler-card";
+
+      const heading = document.createElement("h3");
+
+      heading.textContent =
+        wrestler.name.toUpperCase() + " - " + activeYear;
+
+      card.appendChild(heading);
+
+      const winPercentage = wrestler.matches
+        ? (wrestler.wins / wrestler.matches * 100).toFixed(1)
+        : "0.0";
+
+      const points = calculatePoints(wrestler);
+
+      card.insertAdjacentHTML("beforeend", `
+
+        <div class="stat-grid">
+
+          <div class="stat-box">
+            <span class="stat-label">MATCHES</span>
+            <span class="stat-number">
+              ${wrestler.matches}
+            </span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-label">WINS</span>
+            <span class="stat-number">
+              ${wrestler.wins}
+            </span>
+          </div>
+
+          <div class="stat-box">
+            <span class="stat-label">WIN %</span>
+            <span class="stat-number">
+              ${winPercentage}%
+            </span>
+          </div>
+
+        </div>
+
+        <table class="game-table">
+
+          <thead>
+            <tr>
+              <th>CATEGORY</th>
+              <th>TOTAL</th>
+              <th>POINTS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Matches</td>
+              <td>${wrestler.matches}</td>
+              <td class="point-value">
+                +${wrestler.matches * scoring.matches}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Pinfall Wins</td>
+              <td>${wrestler.pinfall}</td>
+              <td class="point-value">
+                +${wrestler.pinfall * scoring.pinfall}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Special Wins</td>
+              <td>${wrestler.special}</td>
+              <td class="point-value">
+                +${wrestler.special * scoring.special}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Submission Wins</td>
+              <td>${wrestler.submission}</td>
+              <td class="point-value">
+                +${wrestler.submission * scoring.submission}
+              </td>
+            </tr>
+
+            <tr>
+              <td>DQ Wins</td>
+              <td>${wrestler.dq}</td>
+              <td class="point-value">
+                +${wrestler.dq * scoring.dq}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Count-Out Wins</td>
+              <td>${wrestler.countout}</td>
+              <td class="point-value">
+                +${wrestler.countout * scoring.countout}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Matches as Champion</td>
+              <td>${wrestler.champion}</td>
+              <td class="point-value">
+                +${wrestler.champion * scoring.champion}
+              </td>
+            </tr>
+
+            <tr>
+              <td>Successful Defenses</td>
+              <td>${wrestler.defenses}</td>
+              <td class="point-value">
+                +${wrestler.defenses * scoring.defenses}
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <div class="wrestler-total">
+          ${points.toLocaleString()} PTS
+        </div>
+
+      `);
+
+      return card;
+    }
+
+
+    /* LOCK IN DRAFT */
+
+    startButton.addEventListener("click", () => {
+
+      validateDraft();
+
+      if (startButton.disabled) return;
+
+      const team = picks.map(pick =>
+        roster.find(wrestler =>
+          wrestler.name === pick.value
+        )
+      );
+
+      if (team.some(wrestler => !wrestler)) return;
+
+      const results =
+        document.getElementById("wrestler-results");
+
+      results.replaceChildren();
+
+      let total = 0;
+
+      team.forEach(wrestler => {
+
+        total += calculatePoints(wrestler);
+
+        results.appendChild(
+          createStatCard(wrestler)
+        );
+      });
+
+      document.getElementById("result-player").textContent =
+        initialsInput.value + " | " + activeYear + " SEASON";
+
+      document.getElementById("final-score").textContent =
+        total.toLocaleString() + " PTS";
+
+      document.getElementById("earned-title").textContent =
+        getChampionship(total);
+
+      document.getElementById("draft-panel").hidden = true;
+
+      document.getElementById("results-panel").hidden = false;
+
+      saveScore(initialsInput.value, activeYear, total);
+
+      document.getElementById("results-panel")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+
+
+    /* PLAY AGAIN */
+
+    document.getElementById("play-again")
+      .addEventListener("click", () => {
+
+        document.getElementById("results-panel").hidden = true;
+
+        document.getElementById("draft-panel").hidden = false;
+
+        document.getElementById("wrestler-results")
+          .replaceChildren();
+
+        picks.forEach(pick => {
+          pick.value = "";
+        });
+
+        validateDraft();
+
+        document.getElementById("draft-panel")
+          .scrollIntoView({ behavior: "smooth" });
+      });
+
+
+    /* LOCAL LEADERBOARD */
+
+    const leaderboardKey = "renWrestlingHighScores";
+
+    function getScores() {
+
+      try {
+
+        const saved = JSON.parse(
+          localStorage.getItem(leaderboardKey) || "[]"
+        );
+
+        return Array.isArray(saved)
+          ? saved.filter(entry =>
+              entry &&
+              /^[A-Z0-9]{3}$/.test(entry.player) &&
+              /^(200[0-9]|2010)$/.test(entry.year) &&
+              Number.isFinite(entry.score) &&
+              entry.score >= 0
+            )
+          : [];
+
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveScore(player, year, score) {
+
+      const scores = getScores();
+
+      scores.push({ player, year, score });
+
+      scores.sort((a, b) => b.score - a.score);
+
+      try {
+
+        localStorage.setItem(
+          leaderboardKey,
+          JSON.stringify(scores.slice(0, 10))
+        );
+
+      } catch (error) {
+
+        console.warn("High score could not be saved.");
+      }
+
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+
+      const board = document.getElementById("leaderboard");
+
+      const scores = getScores()
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 10);
+
+      board.replaceChildren();
+
+      if (!scores.length) {
+
+        const row = board.insertRow();
+        const cell = row.insertCell();
+
+        cell.colSpan = 4;
+        cell.textContent = "No scores recorded.";
+
+        return;
+      }
+
+      scores.forEach((entry, index) => {
+
+        const row = board.insertRow();
+
+        [
+          index + 1,
+          entry.player,
+          entry.year,
+          entry.score.toLocaleString()
+        ].forEach(value => {
+
+          const cell = row.insertCell();
+          cell.textContent = value;
+        });
+
+        if (index === 0) {
+          row.style.color = "#ffdf00";
+        }
+      });
+    }
+
+    renderLeaderboard();
+
+    /* RESTORE SEASON IF BROWSER RETAINS SELECTION */
+
+    if (yearSelect.value) {
+      loadSeason();
+    }
+
+  </script>
+
+</body>
+</html>
