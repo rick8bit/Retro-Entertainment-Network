@@ -136,7 +136,7 @@
   image-rendering: pixelated;
 }
 
-/* TOP SCOREBOARD */
+/* NEW TOP SCOREBOARD */
 
 .hud {
   position: absolute;
@@ -154,7 +154,7 @@
 .hud-opponent {
   display: flex;
   align-items: center;
-  gap: 4%;
+  gap: 5%;
   min-width: 0;
 }
 
@@ -162,17 +162,21 @@
   flex-direction: row-reverse;
 }
 
-.small-portrait {
+/* HISTORICAL ELIMINATION BOXES */
+
+.total-box {
   flex: 0 0 28%;
-  aspect-ratio: 1;
+  aspect-ratio: 1 / 1;
   display: grid;
   place-items: center;
   background: black;
   border: 2px solid #aaa;
-  color: #00eaff;
-  font-size: 12px;
-  font-size: 3cqw;
+  color: #ffcc00;
+  font-size: 20px;
+  font-size: 4.5cqw;
+  line-height: 1;
   overflow: hidden;
+  font-variant-numeric: tabular-nums;
 }
 
 .hud-info {
@@ -185,42 +189,40 @@
   text-align: right;
 }
 
-/* LARGER WRESTLER NAMES */
+/* WRESTLER NAMES */
 
 .wrestler-name {
   color: white;
   font-size: 12px;
   font-size: 3cqw;
-  line-height: 1.15;
+  line-height: 1.2;
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
 
-.hud-label {
+/* ENTRY NUMBERS */
+
+.hud-entry {
   color: #aaa;
-  font-size: 6px;
-  font-size: 1.4cqw;
-  margin-top: 0.6cqw;
+  font-size: 8px;
+  font-size: 1.9cqw;
+  line-height: 1.4;
+  margin-top: 1.2cqw;
+  white-space: nowrap;
 }
 
-.wrestler-total {
-  color: #ffcc00;
-  font-size: 15px;
-  font-size: 3.8cqw;
-  margin-top: 0.6cqw;
-}
-
-/* LARGE IN-RING PORTRAITS */
+/* ENLARGED 4:3 WRESTLER PORTRAITS */
 
 .ring-portrait {
   position: absolute;
-  top: 42%;
-  width: 21%;
-  height: 28%;
+  top: 34%;
+  width: 30%;
+  height: auto;
+  aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
-  background: #080808;
-  border: 2px solid #aaa;
+  background: transparent;
+  border: none;
   color: #00eaff;
   font-size: 24px;
   font-size: 6cqw;
@@ -228,16 +230,16 @@
 }
 
 .ring-player {
-  left: 23%;
+  left: 14%;
 }
 
 .ring-opponent {
-  right: 23%;
+  right: 14%;
 }
 
 .ring-vs {
   position: absolute;
-  top: 53%;
+  top: 49%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: #ffcc00;
@@ -246,9 +248,8 @@
   text-shadow: 2px 2px #000;
 }
 
-/* WRESTLER ARTWORK */
+/* ORIGINAL WRESTLER ARTWORK */
 
-.small-portrait img,
 .ring-portrait img {
   display: block;
   width: 100%;
@@ -409,7 +410,7 @@
         </div>
 
         <div class="score-number"
-             id="eliminations">0</div>
+             id="eliminations">00</div>
       </div>
 
       <div>
@@ -427,26 +428,23 @@
 
     <div class="rumble-ring">
 
-      <!-- TOP SCOREBOARD -->
+      <!-- NEW TOP SCOREBOARD -->
 
       <div class="hud">
 
         <div class="hud-player">
 
-          <div class="small-portrait"
-               id="player-small">?</div>
+          <div class="total-box"
+               id="player-total"
+               aria-label="Your historical elimination total is hidden">??</div>
 
           <div class="hud-info">
 
             <div class="wrestler-name"
                  id="player-name"></div>
 
-            <div class="hud-label">
-              YOUR TOTAL
-            </div>
-
-            <div class="wrestler-total">
-              ???
+            <div class="hud-entry">
+              ENTRY #1
             </div>
 
           </div>
@@ -455,20 +453,19 @@
 
         <div class="hud-opponent">
 
-          <div class="small-portrait"
-               id="opponent-small">?</div>
+          <div class="total-box"
+               id="opponent-total"
+               aria-label="Opponent historical elimination total">00</div>
 
           <div class="hud-info">
 
             <div class="wrestler-name"
                  id="opponent-name"></div>
 
-            <div class="hud-label">
-              THEIR TOTAL
+            <div class="hud-entry"
+                 id="opponent-entry">
+              ENTRY #2
             </div>
-
-            <div class="wrestler-total"
-                 id="opponent-total"></div>
 
           </div>
 
@@ -476,7 +473,7 @@
 
       </div>
 
-      <!-- IN-RING WRESTLER PORTRAITS -->
+      <!-- LARGE 4:3 WRESTLER PORTRAITS -->
 
       <div class="ring-portrait ring-player"
            id="player-portrait">?</div>
@@ -641,6 +638,12 @@ const roster = [
 
 const $ = id => document.getElementById(id);
 
+// TWO-DIGIT ELIMINATION COUNTERS
+
+function formatTotal(number) {
+  return String(number).padStart(2, "0");
+}
+
 // KEEP EXISTING SAVED PROGRESS
 
 const storageKey = "renRumbleBetaV1";
@@ -763,10 +766,10 @@ function showSetup() {
     " OF 30 WRESTLERS AVAILABLE";
 
   $("high-score").textContent =
-    saved.highScore;
+    formatTotal(saved.highScore);
 
   $("career-score").textContent =
-    saved.careerScore;
+    formatTotal(saved.careerScore);
 
   $("cycle-number").textContent =
     saved.cycle;
@@ -785,7 +788,7 @@ $("wrestler-select").addEventListener(
   }
 );
 
-// WRESTLER PORTRAITS
+// LARGE WRESTLER PORTRAITS ONLY
 
 function getInitials(name) {
 
@@ -798,33 +801,24 @@ function getInitials(name) {
 
 function displayPortrait(wrestler, side) {
 
-  const locations = [
-    side + "-small",
-    side + "-portrait"
-  ];
+  const container = $(side + "-portrait");
 
-  locations.forEach(id => {
+  const img = document.createElement("img");
 
-    const container = $(id);
+  img.alt = wrestler.name;
 
-    const img = document.createElement("img");
+  img.onerror = () => {
 
-    img.alt = wrestler.name;
+    if (container.contains(img)) {
+      container.textContent =
+        getInitials(wrestler.name);
+    }
 
-    img.onerror = () => {
+  };
 
-      if (container.contains(img)) {
-        container.textContent =
-          getInitials(wrestler.name);
-      }
+  container.replaceChildren(img);
 
-    };
-
-    container.replaceChildren(img);
-
-    img.src = wrestler.image;
-
-  });
+  img.src = wrestler.image;
 
 }
 
@@ -862,6 +856,8 @@ function startRumble() {
 
   $("player-name").textContent = player.name;
 
+  $("player-total").textContent = "??";
+
   displayPortrait(player, "player");
 
   $("feedback").textContent = "";
@@ -881,7 +877,8 @@ function showOpponent() {
 
   const opponent = opponents[current];
 
-  $("eliminations").textContent = score;
+  $("eliminations").textContent =
+    formatTotal(score);
 
   $("entrant").textContent = current + 2;
 
@@ -889,7 +886,10 @@ function showOpponent() {
     opponent.name;
 
   $("opponent-total").textContent =
-    opponent.total;
+    formatTotal(opponent.total);
+
+  $("opponent-entry").textContent =
+    "ENTRY #" + (current + 2);
 
   displayPortrait(opponent, "opponent");
 
@@ -918,7 +918,7 @@ function answer(choice) {
     finishRumble(
       "DOUBLE ELIMINATION",
       "YOU AND " + opponent.name.toUpperCase() +
-      " BOTH HAD " + player.total +
+      " BOTH HAD " + formatTotal(player.total) +
       " HISTORICAL ELIMINATIONS."
     );
 
@@ -949,7 +949,8 @@ function answer(choice) {
 
   saveProgress();
 
-  $("eliminations").textContent = score;
+  $("eliminations").textContent =
+    formatTotal(score);
 
   $("feedback").textContent =
     opponent.name.toUpperCase() +
@@ -1004,9 +1005,10 @@ function finishRumble(title, reason) {
     player.name.toUpperCase();
 
   $("reveal-total").textContent =
-    player.total;
+    formatTotal(player.total);
 
-  $("final-score").textContent = score;
+  $("final-score").textContent =
+    formatTotal(score);
 
   $("result-reason").textContent = reason;
 
