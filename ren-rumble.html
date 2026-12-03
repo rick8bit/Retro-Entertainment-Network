@@ -140,10 +140,10 @@
 
 .hud {
   position: absolute;
-  top: 2%;
+  top: 1%;
   left: 2%;
   width: 96%;
-  height: 16%;
+  height: 18%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4%;
@@ -154,7 +154,7 @@
 .hud-opponent {
   display: flex;
   align-items: center;
-  gap: 5%;
+  gap: 4%;
   min-width: 0;
 }
 
@@ -185,11 +185,13 @@
   text-align: right;
 }
 
+/* LARGER WRESTLER NAMES */
+
 .wrestler-name {
   color: white;
-  font-size: 8px;
-  font-size: 2cqw;
-  line-height: 1.8;
+  font-size: 12px;
+  font-size: 3cqw;
+  line-height: 1.15;
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
@@ -198,14 +200,14 @@
   color: #aaa;
   font-size: 6px;
   font-size: 1.4cqw;
-  margin-top: 5px;
+  margin-top: 0.6cqw;
 }
 
 .wrestler-total {
   color: #ffcc00;
   font-size: 15px;
   font-size: 3.8cqw;
-  margin-top: 5px;
+  margin-top: 0.6cqw;
 }
 
 /* LARGE IN-RING PORTRAITS */
@@ -244,12 +246,15 @@
   text-shadow: 2px 2px #000;
 }
 
-/* FUTURE WRESTLER ARTWORK */
+/* WRESTLER ARTWORK */
 
 .small-portrait img,
 .ring-portrait img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   object-fit: contain;
   image-rendering: pixelated;
 }
@@ -594,40 +599,45 @@
 
 <script>
 
-// PROVISIONAL ELIMINATION DATABASE
+// WRESTLER DATABASE AND PORTRAIT FILENAMES
+// ELIMINATION TOTALS ARE PROVISIONAL
 
 const roster = [
-  ["Batista", 13],
-  ["Big Show", 19],
-  ["Billy Gunn", 3],
-  ["Booker T", 10],
-  ["Brock Lesnar", 4],
-  ["Carlito", 2],
-  ["Chris Benoit", 14],
-  ["Chris Jericho", 11],
-  ["Cody Rhodes", 2],
-  ["Edge", 16],
-  ["John Cena", 11],
-  ["Kane", 30],
-  ["Kurt Angle", 4],
-  ["Mr. Perfect", 1],
-  ["MVP", 1],
-  ["Randy Orton", 12],
-  ["Rey Mysterio", 10],
-  ["Ric Flair", 2],
-  ["Rikishi", 10],
-  ["Rob Van Dam", 9],
-  ["Shane McMahon", 1],
-  ["Shawn Michaels", 20],
-  ["Stone Cold", 10],
-  ["Ted DiBiase Jr.", 1],
-  ["The Rock", 7],
-  ["Triple H", 25],
-  ["Umaga", 1],
-  ["Undertaker", 26],
-  ["Vince McMahon", 0],
-  ["X-Pac", 1]
-].map(([name, total]) => ({name, total}));
+  ["Batista", 13, "batista.png"],
+  ["Big Show", 19, "big-show.png"],
+  ["Billy Gunn", 3, "billy-gunn.png"],
+  ["Booker T", 10, "booker-t.png"],
+  ["Brock Lesnar", 4, "brock-lesnar.png"],
+  ["Carlito", 2, "carlito.png"],
+  ["Chris Benoit", 14, "chris-benoit.png"],
+  ["Chris Jericho", 11, "chris-jericho.png"],
+  ["Cody Rhodes", 2, "cody-rhodes.png"],
+  ["Edge", 16, "edge.png"],
+  ["John Cena", 11, "john-cena.png"],
+  ["Kane", 30, "kane.png"],
+  ["Kurt Angle", 4, "kurt-angle.png"],
+  ["Mr. Perfect", 1, "mr-perfect.png"],
+  ["MVP", 1, "mvp.png"],
+  ["Randy Orton", 12, "randy-orton.png"],
+  ["Rey Mysterio", 10, "rey-mysterio.png"],
+  ["Ric Flair", 2, "ric-flair.png"],
+  ["Rikishi", 10, "rikishi.png"],
+  ["Rob Van Dam", 9, "rob-van-dam.png"],
+  ["Shane McMahon", 1, "shane-mcmahon.png"],
+  ["Shawn Michaels", 20, "shawn-michaels.png"],
+  ["Stone Cold", 10, "stone-cold.png"],
+  ["Ted DiBiase Jr.", 1, "ted-dibiase-jr.png"],
+  ["The Rock", 7, "the-rock.png"],
+  ["Triple H", 25, "triple-h.png"],
+  ["Umaga", 1, "umaga.png"],
+  ["Undertaker", 26, "undertaker.png"],
+  ["Vince McMahon", 0, "vince-mcmahon.png"],
+  ["X-Pac", 1, "x-pac.png"]
+].map(([name, total, image]) => ({
+  name,
+  total,
+  image
+}));
 
 const $ = id => document.getElementById(id);
 
@@ -775,7 +785,7 @@ $("wrestler-select").addEventListener(
   }
 );
 
-// TEMPORARY WRESTLER PORTRAITS
+// WRESTLER PORTRAITS
 
 function getInitials(name) {
 
@@ -788,11 +798,33 @@ function getInitials(name) {
 
 function displayPortrait(wrestler, side) {
 
-  const initials = getInitials(wrestler.name);
+  const locations = [
+    side + "-small",
+    side + "-portrait"
+  ];
 
-  $(side + "-small").textContent = initials;
+  locations.forEach(id => {
 
-  $(side + "-portrait").textContent = initials;
+    const container = $(id);
+
+    const img = document.createElement("img");
+
+    img.alt = wrestler.name;
+
+    img.onerror = () => {
+
+      if (container.contains(img)) {
+        container.textContent =
+          getInitials(wrestler.name);
+      }
+
+    };
+
+    container.replaceChildren(img);
+
+    img.src = wrestler.image;
+
+  });
 
 }
 
