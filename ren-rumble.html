@@ -99,6 +99,152 @@
   box-shadow: 0 0 10px #39ff14;
 }
 
+/* CAREER STATISTICS */
+
+.career-stats {
+  max-width: 580px;
+  margin: 20px auto;
+  background: #000;
+  border: 2px solid #ffcc00;
+  padding: 16px 12px;
+}
+
+.career-heading {
+  color: #00eaff !important;
+  margin-bottom: 22px;
+}
+
+.career-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #292929;
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: left;
+}
+
+.career-value {
+  color: #39ff14;
+  font-size: 14px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.progress-track {
+  width: 100%;
+  height: 16px;
+  border: 1px solid #777;
+  background: #222;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #39ff14;
+  box-shadow: 0 0 8px #39ff14;
+  transition: width .3s;
+}
+
+.career-rank-label {
+  color: #ffcc00;
+  margin-top: 25px;
+}
+
+.career-rank {
+  color: #39ff14;
+  font-size: 16px;
+  line-height: 2;
+  text-shadow: 0 0 8px #39ff14;
+}
+
+.career-button {
+  background: #14142b;
+  border-color: #00eaff !important;
+  margin: 15px 0 5px;
+  font-size: 10px !important;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-count {
+  color: #00eaff;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.achievement {
+  background: #101010;
+  border: 1px solid #444;
+  padding: 14px 6px;
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.achievement.locked {
+  color: #777;
+}
+
+.achievement.unlocked {
+  border-color: #ffcc00;
+  color: #ffcc00;
+  box-shadow: 0 0 8px #ffcc0033;
+}
+
+.achievement-icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.achievement-name {
+  font-size: 9px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.achievement-description {
+  font-size: 7px;
+  line-height: 2;
+  margin-top: 10px;
+  color: #aaa;
+}
+
+.achievement-status {
+  font-size: 7px;
+  line-height: 2;
+  margin-top: 10px;
+}
+
+.unlocked .achievement-status {
+  color: #39ff14;
+}
+
+.unlock-message {
+  color: #ffcc00;
+  line-height: 2;
+}
+
+#record-message {
+  color: #39ff14;
+}
+
+#cycle-message {
+  color: #00eaff;
+}
+
+#save-warning {
+  color: #ffcc00;
+}
+
 /* GAME SCOREBOARD */
 
 .rumble-scoreboard {
@@ -136,7 +282,7 @@
   image-rendering: pixelated;
 }
 
-/* NEW TOP SCOREBOARD */
+/* TOP SCOREBOARD */
 
 .hud {
   position: absolute;
@@ -211,7 +357,7 @@
   white-space: nowrap;
 }
 
-/* ENLARGED 4:3 WRESTLER PORTRAITS */
+/* ORIGINAL 4:3 WRESTLER PORTRAITS */
 
 .ring-portrait {
   position: absolute;
@@ -247,8 +393,6 @@
   font-size: 4cqw;
   text-shadow: 2px 2px #000;
 }
-
-/* ORIGINAL WRESTLER ARTWORK */
 
 .ring-portrait img {
   display: block;
@@ -358,6 +502,11 @@
     ENTER FIRST. CONQUER ALL.
   </div>
 
+  <p id="save-warning" hidden>
+    BROWSER STORAGE UNAVAILABLE.
+    CAREER PROGRESS MAY NOT BE SAVED.
+  </p>
+
   <!-- WRESTLER SELECTION -->
 
   <section id="setup" class="rumble-panel">
@@ -377,23 +526,108 @@
       PRESS START
     </button>
 
-    <p>
-      HIGH SCORE:
-      <span id="high-score">0</span>
-    </p>
+    <!-- CAREER STATISTICS -->
 
-    <p>
-      CAREER ELIMINATIONS:
-      <span id="career-score">0</span>
-    </p>
+    <div class="career-stats">
 
-    <p>
-      ROSTER CYCLE:
-      <span id="cycle-number">1</span>
+      <h2 class="career-heading">
+        CAREER STATS
+      </h2>
+
+      <div class="career-row">
+        <span>HIGH SCORE</span>
+        <span class="career-value"
+              id="high-score">00</span>
+      </div>
+
+      <div class="career-row">
+        <span>CAREER ELIMINATIONS</span>
+        <span class="career-value"
+              id="career-score">00</span>
+      </div>
+
+      <div class="career-row">
+        <span>RUMBLES PLAYED</span>
+        <span class="career-value"
+              id="rumbles-played">00</span>
+      </div>
+
+      <div class="career-row">
+        <span>RUMBLE VICTORIES</span>
+        <span class="career-value"
+              id="rumble-victories">00</span>
+      </div>
+
+      <div class="career-row">
+        <span>ROSTER CYCLE</span>
+        <span class="career-value"
+              id="cycle-number">01</span>
+      </div>
+
+      <div class="career-row">
+        <span>COMPLETED CYCLES</span>
+        <span class="career-value"
+              id="completed-cycles">00</span>
+      </div>
+
+      <div class="career-row">
+        <span>WRESTLERS USED</span>
+        <span class="career-value"
+              id="wrestlers-used">0/30</span>
+      </div>
+
+      <div class="progress-track"
+           role="progressbar"
+           aria-label="Roster completion"
+           aria-valuemin="0"
+           aria-valuemax="30"
+           aria-valuenow="0"
+           id="roster-progress-bar">
+
+        <div class="progress-fill"
+             id="progress-fill"></div>
+
+      </div>
+
+      <p class="career-rank-label">
+        CURRENT CAREER RANK
+      </p>
+
+      <div class="career-rank"
+           id="career-rank">
+        NEWCOMER
+      </div>
+
+      <p class="achievement-count"
+         id="achievement-count">
+        0/8 ACHIEVEMENTS
+      </p>
+
+      <button id="achievement-button"
+              class="career-button"
+              aria-expanded="false"
+              aria-controls="achievement-panel">
+        VIEW ACHIEVEMENTS
+      </button>
+
+      <div id="achievement-panel" hidden>
+
+        <div class="achievement-grid"
+             id="achievement-grid"></div>
+
+      </div>
+
+    </div>
+
+    <p id="cycle-message"
+       aria-live="polite"></p>
+
+    <p class="test-notice">
+      V1.0 TEST BUILD
     </p>
 
     <p class="test-notice">
-      BETA VERSION — STATS SUBJECT TO VERIFICATION
+      HISTORICAL STATS SUBJECT TO FINAL VERIFICATION
     </p>
 
   </section>
@@ -427,8 +661,6 @@
     <!-- ORIGINAL WRESTLING RING -->
 
     <div class="rumble-ring">
-
-      <!-- NEW TOP SCOREBOARD -->
 
       <div class="hud">
 
@@ -473,8 +705,6 @@
 
       </div>
 
-      <!-- LARGE 4:3 WRESTLER PORTRAITS -->
-
       <div class="ring-portrait ring-player"
            id="player-portrait">?</div>
 
@@ -482,8 +712,6 @@
 
       <div class="ring-portrait ring-opponent"
            id="opponent-portrait">?</div>
-
-      <!-- RING APRON BUTTONS -->
 
       <div class="answer-buttons">
 
@@ -536,6 +764,14 @@
 
     <p id="record-message"></p>
 
+    <div id="unlock-message"
+         class="unlock-message"
+         aria-live="polite"></div>
+
+    <p id="result-career-score"></p>
+
+    <p id="result-roster-progress"></p>
+
     <button id="continue-button"
             class="start-button">
       CONTINUE
@@ -580,6 +816,31 @@
       PER ROSTER CYCLE.
     </p>
 
+    <p>
+      COMPLETE ALL 30 WRESTLERS TO UNLOCK
+      THE ENTIRE ROSTER AGAIN.
+    </p>
+
+    <p>
+      CAREER STATS AND ACHIEVEMENTS
+      CARRY OVER INTO EVERY NEW CYCLE.
+    </p>
+
+    <p>
+      YOUR CAREER IS SAVED AUTOMATICALLY
+      IN THIS BROWSER.
+    </p>
+
+    <p>
+      LEAVING AN ACTIVE RUMBLE COUNTS
+      AS AN ELIMINATION.
+    </p>
+
+    <p style="color:#ffcc00">
+      ENTER FIRST. CONQUER ALL.
+      BECOME A LEGEND.
+    </p>
+
   </section>
 
   <a href="wrestling-games.html"
@@ -596,8 +857,9 @@
 
 <script>
 
-// WRESTLER DATABASE AND PORTRAIT FILENAMES
-// ELIMINATION TOTALS ARE PROVISIONAL
+// REN RUMBLE V1.0 TEST BUILD
+// 2000–2010 HISTORICAL DATABASE
+// TOTALS PENDING FINAL SOURCE VERIFICATION
 
 const roster = [
   ["Batista", 13, "batista.png"],
@@ -606,28 +868,28 @@ const roster = [
   ["Booker T", 10, "booker-t.png"],
   ["Brock Lesnar", 4, "brock-lesnar.png"],
   ["Carlito", 2, "carlito.png"],
-  ["Chris Benoit", 14, "chris-benoit.png"],
+  ["Chris Benoit", 13, "chris-benoit.png"],
   ["Chris Jericho", 11, "chris-jericho.png"],
   ["Cody Rhodes", 2, "cody-rhodes.png"],
   ["Edge", 16, "edge.png"],
   ["John Cena", 11, "john-cena.png"],
-  ["Kane", 30, "kane.png"],
+  ["Kane", 31, "kane.png"],
   ["Kurt Angle", 4, "kurt-angle.png"],
-  ["Mr. Perfect", 1, "mr-perfect.png"],
+  ["Mr. Perfect", 0, "mr-perfect.png"],
   ["MVP", 1, "mvp.png"],
   ["Randy Orton", 12, "randy-orton.png"],
   ["Rey Mysterio", 10, "rey-mysterio.png"],
   ["Ric Flair", 2, "ric-flair.png"],
   ["Rikishi", 10, "rikishi.png"],
-  ["Rob Van Dam", 9, "rob-van-dam.png"],
+  ["Rob Van Dam", 7, "rob-van-dam.png"],
   ["Shane McMahon", 1, "shane-mcmahon.png"],
-  ["Shawn Michaels", 20, "shawn-michaels.png"],
+  ["Shawn Michaels", 18, "shawn-michaels.png"],
   ["Stone Cold", 10, "stone-cold.png"],
   ["Ted DiBiase Jr.", 1, "ted-dibiase-jr.png"],
   ["The Rock", 7, "the-rock.png"],
-  ["Triple H", 25, "triple-h.png"],
+  ["Triple H", 24, "triple-h.png"],
   ["Umaga", 1, "umaga.png"],
-  ["Undertaker", 26, "undertaker.png"],
+  ["Undertaker", 24, "undertaker.png"],
   ["Vince McMahon", 0, "vince-mcmahon.png"],
   ["X-Pac", 1, "x-pac.png"]
 ].map(([name, total, image]) => ({
@@ -638,21 +900,25 @@ const roster = [
 
 const $ = id => document.getElementById(id);
 
-// TWO-DIGIT ELIMINATION COUNTERS
-
 function formatTotal(number) {
   return String(number).padStart(2, "0");
 }
 
-// KEEP EXISTING SAVED PROGRESS
+// NEW TEST CAREER SAVE
+// ORIGINAL BETA SCORES ARE NOT IMPORTED
 
-const storageKey = "renRumbleBetaV1";
+const storageKey = "renRumbleV1Test";
 
 let saved = {
   used: [],
   highScore: 0,
   careerScore: 0,
-  cycle: 1
+  cycle: 1,
+  played: 0,
+  victories: 0,
+  completedCycles: 0,
+  achievements: [],
+  inProgress: false
 };
 
 try {
@@ -661,13 +927,44 @@ try {
     localStorage.getItem(storageKey)
   );
 
-  if (previous) {
+  if (previous && typeof previous === "object") {
     saved = {...saved, ...previous};
   }
 
 } catch (error) {
-  console.warn("Saved progress unavailable.");
+  $("save-warning").hidden = false;
 }
+
+// VALIDATE SAVED CAREER DATA
+
+saved.used = Array.isArray(saved.used)
+  ? [...new Set(saved.used)].filter(
+      name => roster.some(w => w.name === name)
+    )
+  : [];
+
+saved.achievements = Array.isArray(saved.achievements)
+  ? [...new Set(saved.achievements)]
+  : [];
+
+[
+  "highScore",
+  "careerScore",
+  "played",
+  "victories",
+  "completedCycles"
+].forEach(key => {
+
+  if (!Number.isSafeInteger(saved[key]) ||
+      saved[key] < 0) {
+    saved[key] = 0;
+  }
+
+});
+
+saved.highScore = Math.min(saved.highScore, 29);
+
+saved.cycle = saved.completedCycles + 1;
 
 function saveProgress() {
 
@@ -679,10 +976,270 @@ function saveProgress() {
     );
 
   } catch (error) {
-    console.warn("Unable to save progress.");
+
+    $("save-warning").hidden = false;
+
   }
 
 }
+
+// ACHIEVEMENT DATABASE
+
+const achievements = [
+
+  {
+    id: "rookie",
+    icon: "🥉",
+    name: "ROOKIE",
+    description: "5 ELIMINATIONS IN ONE RUMBLE",
+    earned: () => saved.highScore >= 5
+  },
+
+  {
+    id: "contender",
+    icon: "🥈",
+    name: "CONTENDER",
+    description: "10 ELIMINATIONS IN ONE RUMBLE",
+    earned: () => saved.highScore >= 10
+  },
+
+  {
+    id: "main-eventer",
+    icon: "🥇",
+    name: "MAIN EVENTER",
+    description: "15 ELIMINATIONS IN ONE RUMBLE",
+    earned: () => saved.highScore >= 15
+  },
+
+  {
+    id: "dominator",
+    icon: "🔥",
+    name: "DOMINATOR",
+    description: "20 ELIMINATIONS IN ONE RUMBLE",
+    earned: () => saved.highScore >= 20
+  },
+
+  {
+    id: "rumble-champion",
+    icon: "🏆",
+    name: "RUMBLE CHAMPION",
+    description: "29 ELIMINATIONS IN ONE RUMBLE",
+    earned: () => saved.victories >= 1
+  },
+
+  {
+    id: "ironman",
+    icon: "👑",
+    name: "IRONMAN",
+    description: "COMPLETE A 30-WRESTLER CYCLE",
+    earned: () => saved.completedCycles >= 1
+  },
+
+  {
+    id: "legend",
+    icon: "⭐",
+    name: "LEGEND",
+    description: "100 CAREER ELIMINATIONS",
+    earned: () => saved.careerScore >= 100
+  },
+
+  {
+    id: "hall-of-famer",
+    icon: "💎",
+    name: "HALL OF FAMER",
+    description: "500 CAREER ELIMINATIONS",
+    earned: () => saved.careerScore >= 500
+  }
+
+];
+
+function checkAchievements() {
+
+  const newlyUnlocked = [];
+
+  achievements.forEach(achievement => {
+
+    if (
+      achievement.earned() &&
+      !saved.achievements.includes(achievement.id)
+    ) {
+
+      saved.achievements.push(achievement.id);
+
+      newlyUnlocked.push(achievement);
+
+    }
+
+  });
+
+  return newlyUnlocked;
+
+}
+
+// CAREER RANK
+
+function getCareerRank() {
+
+  const ranks = [
+    "hall-of-famer",
+    "legend",
+    "ironman",
+    "rumble-champion",
+    "dominator",
+    "main-eventer",
+    "contender",
+    "rookie"
+  ];
+
+  for (const id of ranks) {
+
+    if (saved.achievements.includes(id)) {
+
+      return achievements.find(
+        achievement => achievement.id === id
+      );
+
+    }
+
+  }
+
+  return {
+    icon: "",
+    name: "NEWCOMER"
+  };
+
+}
+
+// DISPLAY ACHIEVEMENTS
+
+function renderAchievements() {
+
+  const grid = $("achievement-grid");
+
+  grid.replaceChildren();
+
+  achievements.forEach(achievement => {
+
+    const unlocked =
+      saved.achievements.includes(achievement.id);
+
+    const card = document.createElement("div");
+
+    card.className =
+      "achievement " +
+      (unlocked ? "unlocked" : "locked");
+
+    const icon = document.createElement("div");
+
+    icon.className = "achievement-icon";
+
+    icon.textContent =
+      unlocked ? achievement.icon : "🔒";
+
+    const name = document.createElement("div");
+
+    name.className = "achievement-name";
+
+    name.textContent = achievement.name;
+
+    const description =
+      document.createElement("div");
+
+    description.className =
+      "achievement-description";
+
+    description.textContent =
+      achievement.description;
+
+    const status = document.createElement("div");
+
+    status.className = "achievement-status";
+
+    status.textContent =
+      unlocked ? "UNLOCKED" : "LOCKED";
+
+    card.append(icon, name, description, status);
+
+    grid.appendChild(card);
+
+  });
+
+  const unlockedCount = achievements.filter(
+    achievement =>
+      saved.achievements.includes(achievement.id)
+  ).length;
+
+  $("achievement-count").textContent =
+    unlockedCount + "/8 ACHIEVEMENTS";
+
+}
+
+// DISPLAY CAREER STATISTICS
+
+function renderCareer() {
+
+  $("high-score").textContent =
+    formatTotal(saved.highScore);
+
+  $("career-score").textContent =
+    formatTotal(saved.careerScore);
+
+  $("rumbles-played").textContent =
+    formatTotal(saved.played);
+
+  $("rumble-victories").textContent =
+    formatTotal(saved.victories);
+
+  $("cycle-number").textContent =
+    formatTotal(saved.cycle);
+
+  $("completed-cycles").textContent =
+    formatTotal(saved.completedCycles);
+
+  $("wrestlers-used").textContent =
+    saved.used.length + "/" + roster.length;
+
+  $("progress-fill").style.width =
+    (saved.used.length / roster.length * 100) + "%";
+
+  $("roster-progress-bar").setAttribute(
+    "aria-valuenow",
+    saved.used.length
+  );
+
+  const rank = getCareerRank();
+
+  $("career-rank").textContent =
+    (rank.icon ? rank.icon + " " : "") + rank.name;
+
+  renderAchievements();
+
+}
+
+// ACHIEVEMENT PANEL CONTROL
+
+$("achievement-button").addEventListener(
+  "click",
+  () => {
+
+    const panel = $("achievement-panel");
+
+    panel.hidden = !panel.hidden;
+
+    $("achievement-button").textContent =
+      panel.hidden
+        ? "VIEW ACHIEVEMENTS"
+        : "HIDE ACHIEVEMENTS";
+
+    $("achievement-button").setAttribute(
+      "aria-expanded",
+      String(!panel.hidden)
+    );
+
+  }
+);
+
+// GAME STATE
 
 let player = null;
 let opponents = [];
@@ -690,6 +1247,20 @@ let current = 0;
 let score = 0;
 let active = false;
 let busy = false;
+let startingHighScore = 0;
+let newlyUnlocked = [];
+
+// HANDLE INTERRUPTED RUMBLES
+
+if (saved.inProgress) {
+
+  saved.inProgress = false;
+
+  checkAchievements();
+
+  saveProgress();
+
+}
 
 // RANDOMIZE OPPONENTS
 
@@ -712,6 +1283,24 @@ function shuffle(array) {
 
 }
 
+// COMPLETE ROSTER CYCLE
+
+function completeRosterCycle() {
+
+  if (saved.used.length < roster.length) {
+    return false;
+  }
+
+  saved.completedCycles++;
+
+  saved.cycle = saved.completedCycles + 1;
+
+  saved.used = [];
+
+  return true;
+
+}
+
 // WRESTLER SELECTION
 
 function showSetup() {
@@ -719,13 +1308,16 @@ function showSetup() {
   active = false;
   busy = false;
 
-  if (saved.used.length >= roster.length) {
+  const cycleCompleted = completeRosterCycle();
 
-    saved.used = [];
-    saved.cycle++;
-    saveProgress();
+  checkAchievements();
 
-  }
+  saveProgress();
+
+  $("cycle-message").textContent =
+    cycleCompleted
+      ? "ROSTER CYCLE COMPLETE! ALL 30 WRESTLERS UNLOCKED!"
+      : "";
 
   $("setup").hidden = false;
   $("gameplay").hidden = true;
@@ -765,14 +1357,7 @@ function showSetup() {
     (roster.length - saved.used.length) +
     " OF 30 WRESTLERS AVAILABLE";
 
-  $("high-score").textContent =
-    formatTotal(saved.highScore);
-
-  $("career-score").textContent =
-    formatTotal(saved.careerScore);
-
-  $("cycle-number").textContent =
-    saved.cycle;
+  renderCareer();
 
   $("start-button").disabled = true;
 
@@ -788,7 +1373,7 @@ $("wrestler-select").addEventListener(
   }
 );
 
-// LARGE WRESTLER PORTRAITS ONLY
+// ORIGINAL WRESTLER PORTRAITS
 
 function getInitials(name) {
 
@@ -810,8 +1395,10 @@ function displayPortrait(wrestler, side) {
   img.onerror = () => {
 
     if (container.contains(img)) {
+
       container.textContent =
         getInitials(wrestler.name);
+
     }
 
   };
@@ -826,6 +1413,8 @@ function displayPortrait(wrestler, side) {
 
 function startRumble() {
 
+  if (active) return;
+
   player = roster.find(
     wrestler =>
       wrestler.name === $("wrestler-select").value
@@ -836,6 +1425,14 @@ function startRumble() {
   }
 
   saved.used.push(player.name);
+
+  saved.played++;
+
+  saved.inProgress = true;
+
+  startingHighScore = saved.highScore;
+
+  newlyUnlocked = [];
 
   saveProgress();
 
@@ -947,7 +1544,14 @@ function answer(choice) {
 
   saved.careerScore++;
 
-  saveProgress();
+  saved.highScore = Math.max(
+    saved.highScore,
+    score
+  );
+
+  newlyUnlocked.push(
+    ...checkAchievements()
+  );
 
   $("eliminations").textContent =
     formatTotal(score);
@@ -962,12 +1566,15 @@ function answer(choice) {
 
     finishRumble(
       "RUMBLE WINNER!",
-      "YOU CONQUERED ALL 29 OPPONENTS!"
+      "YOU CONQUERED ALL 29 OPPONENTS!",
+      true
     );
 
     return;
 
   }
+
+  saveProgress();
 
   setTimeout(() => {
 
@@ -983,16 +1590,40 @@ function answer(choice) {
 
 // FINISH RUMBLE
 
-function finishRumble(title, reason) {
+function finishRumble(title, reason, won = false) {
+
+  if (!active) return;
 
   active = false;
   busy = false;
 
-  const newRecord = score > saved.highScore;
+  saved.inProgress = false;
 
-  if (newRecord) {
-    saved.highScore = score;
+  const newRecord = score > startingHighScore;
+
+  saved.highScore = Math.max(
+    saved.highScore,
+    score
+  );
+
+  if (won) {
+
+    saved.victories++;
+
   }
+
+  const rosterFinished =
+    saved.used.length === roster.length;
+
+  if (rosterFinished) {
+
+    completeRosterCycle();
+
+  }
+
+  newlyUnlocked.push(
+    ...checkAchievements()
+  );
 
   saveProgress();
 
@@ -1014,6 +1645,35 @@ function finishRumble(title, reason) {
 
   $("record-message").textContent =
     newRecord ? "NEW HIGH SCORE!" : "";
+
+  // ACHIEVEMENT NOTIFICATIONS
+
+  const unlockMessage = $("unlock-message");
+
+  unlockMessage.replaceChildren();
+
+  newlyUnlocked.forEach(achievement => {
+
+    const message = document.createElement("p");
+
+    message.textContent =
+      achievement.icon +
+      " ACHIEVEMENT UNLOCKED: " +
+      achievement.name;
+
+    unlockMessage.appendChild(message);
+
+  });
+
+  $("result-career-score").textContent =
+    "CAREER ELIMINATIONS: " +
+    formatTotal(saved.careerScore);
+
+  $("result-roster-progress").textContent =
+    rosterFinished
+      ? "ROSTER CYCLE COMPLETE! ALL 30 WRESTLERS UNLOCKED!"
+      : "ROSTER PROGRESS: " +
+        saved.used.length + "/30";
 
   $("game-over").scrollIntoView({
     behavior: "smooth",
@@ -1037,8 +1697,20 @@ $("less-button").addEventListener(
 );
 
 $("continue-button").addEventListener(
-  "click", showSetup
+  "click",
+  () => {
+
+    showSetup();
+
+    $("setup").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
 );
+
+// INITIALIZE GAME
 
 showSetup();
 
