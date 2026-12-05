@@ -3,8 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>REN RUMBLE | 2000–2010</title>
 
@@ -308,8 +307,6 @@
   flex-direction: row-reverse;
 }
 
-/* HISTORICAL ELIMINATION BOXES */
-
 .total-box {
   flex: 0 0 28%;
   aspect-ratio: 1 / 1;
@@ -335,8 +332,6 @@
   text-align: right;
 }
 
-/* WRESTLER NAMES */
-
 .wrestler-name {
   color: white;
   font-size: 12px;
@@ -345,8 +340,6 @@
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
-
-/* ENTRY NUMBERS */
 
 .hud-entry {
   color: #aaa;
@@ -357,7 +350,7 @@
   white-space: nowrap;
 }
 
-/* ORIGINAL 4:3 WRESTLER PORTRAITS */
+/* ORIGINAL WRESTLER PORTRAITS */
 
 .ring-portrait {
   position: absolute;
@@ -469,6 +462,101 @@
 .test-notice {
   color: #aaa;
   font-size: 8px !important;
+}
+
+/* OVER THE TOP ROPE CHALLENGE */
+
+.rope-challenge {
+  background: #080808;
+  border: 2px solid #ffcc00;
+  padding: 18px 12px;
+  margin: 15px auto;
+  border-radius: 4px;
+}
+
+.rope-challenge h2 {
+  color: #ff4444;
+  line-height: 2;
+}
+
+#rope-difficulty {
+  color: #ffcc00;
+}
+
+#rope-zone-label {
+  color: #39ff14;
+}
+
+.rope-meter {
+  position: relative;
+  height: 36px;
+  margin: 30px 5px 15px;
+  background: #b82020;
+  border: 2px solid #ccc;
+}
+
+.rope-yellow {
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  height: 100%;
+  background: #e7bd20;
+}
+
+#rope-green {
+  position: absolute;
+  height: 100%;
+  background: #39ff14;
+}
+
+#rope-marker {
+  position: absolute;
+  left: 0%;
+  top: -12px;
+  width: 4px;
+  height: calc(100% + 12px);
+  background: white;
+  transform: translateX(-50%);
+  box-shadow: 0 0 4px black;
+  z-index: 2;
+}
+
+#rope-marker::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: -5px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 9px solid white;
+}
+
+#rope-status {
+  min-height: 42px;
+  color: #ffcc00;
+  line-height: 2;
+}
+
+.rumble #rope-push {
+  width: 100%;
+  max-width: 420px;
+  background: #102510;
+  border: 2px solid #39ff14;
+  color: #39ff14;
+  font-size: 16px;
+  padding: 18px 10px;
+  touch-action: manipulation;
+  box-shadow: 0 0 8px #39ff1466;
+}
+
+.rope-legend {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 8px;
+  line-height: 2;
 }
 
 </style>
@@ -611,10 +699,8 @@
       </button>
 
       <div id="achievement-panel" hidden>
-
         <div class="achievement-grid"
              id="achievement-grid"></div>
-
       </div>
 
     </div>
@@ -623,7 +709,7 @@
        aria-live="polite"></p>
 
     <p class="test-notice">
-      V1.0 TEST BUILD
+      V1.1 TEST BUILD
     </p>
 
     <p class="test-notice">
@@ -642,7 +728,6 @@
         <div class="score-label">
           ELIMINATIONS
         </div>
-
         <div class="score-number"
              id="eliminations">00</div>
       </div>
@@ -651,7 +736,6 @@
         <div class="score-label">
           NEXT ENTRANT
         </div>
-
         <div class="score-number"
              id="entrant">2</div>
       </div>
@@ -713,7 +797,8 @@
       <div class="ring-portrait ring-opponent"
            id="opponent-portrait">?</div>
 
-      <div class="answer-buttons">
+      <div class="answer-buttons"
+           id="answer-buttons">
 
         <button id="more-button"
                 class="more-button">
@@ -729,10 +814,62 @@
 
     </div>
 
-    <p>
+    <p id="rumble-question">
       DOES YOUR WRESTLER HAVE MORE OR LESS
       RUMBLE ELIMINATIONS?
     </p>
+
+    <!-- OVER THE TOP ROPE CHALLENGE -->
+
+    <div id="rope-challenge"
+         class="rope-challenge"
+         hidden>
+
+      <h2>
+        OVER THE TOP ROPE<br>
+        CHALLENGE!
+      </h2>
+
+      <p id="rope-matchup"></p>
+
+      <p id="rope-difficulty"></p>
+
+      <p id="rope-zone-label"></p>
+
+      <div class="rope-meter">
+
+        <div class="rope-yellow"></div>
+
+        <div id="rope-green"></div>
+
+        <div id="rope-marker"></div>
+
+      </div>
+
+      <p id="rope-status"
+         aria-live="polite"></p>
+
+      <button id="rope-push">
+        START CHALLENGE
+      </button>
+
+      <div class="rope-legend">
+
+        <span style="color:#39ff14">
+          GREEN: WIN
+        </span>
+
+        <span style="color:#ffcc00">
+          YELLOW: RETRY
+        </span>
+
+        <span style="color:#ff4444">
+          RED: ELIMINATED
+        </span>
+
+      </div>
+
+    </div>
 
     <div id="feedback"
          class="result-message"
@@ -803,8 +940,30 @@
       WRONG ANSWER = YOU ARE ELIMINATED.
     </p>
 
+    <p style="color:#ffcc00">
+      EQUAL TOTALS = OVER THE TOP ROPE CHALLENGE!
+    </p>
+
     <p>
-      EQUAL TOTALS = DOUBLE ELIMINATION.
+      STOP THE MOVING MARKER IN THE GREEN ZONE
+      TO ELIMINATE YOUR OPPONENT.
+    </p>
+
+    <p style="color:#39ff14">
+      GREEN = ELIMINATE OPPONENT.
+    </p>
+
+    <p style="color:#ffcc00">
+      YELLOW = TRY AGAIN AT THE SAME DIFFICULTY.
+    </p>
+
+    <p style="color:#ff4444">
+      RED = DOUBLE ELIMINATION.
+    </p>
+
+    <p>
+      THE GREEN ZONE GETS SMALLER
+      AS YOU ADVANCE THROUGH THE RUMBLE.
     </p>
 
     <p>
@@ -857,9 +1016,9 @@
 
 <script>
 
-// REN RUMBLE V1.0 TEST BUILD
-// 2000–2010 HISTORICAL DATABASE
-// TOTALS PENDING FINAL SOURCE VERIFICATION
+// REN RUMBLE V1.1 TEST BUILD
+// OVER THE TOP ROPE CHALLENGE
+// HISTORICAL TOTALS PENDING FINAL VERIFICATION
 
 const roster = [
   ["Batista", 13, "batista.png"],
@@ -904,8 +1063,7 @@ function formatTotal(number) {
   return String(number).padStart(2, "0");
 }
 
-// NEW TEST CAREER SAVE
-// ORIGINAL BETA SCORES ARE NOT IMPORTED
+// EXISTING CAREER SAVE PRESERVED
 
 const storageKey = "renRumbleV1Test";
 
@@ -1055,7 +1213,7 @@ const achievements = [
 
 function checkAchievements() {
 
-  const newlyUnlocked = [];
+  const unlocked = [];
 
   achievements.forEach(achievement => {
 
@@ -1066,13 +1224,13 @@ function checkAchievements() {
 
       saved.achievements.push(achievement.id);
 
-      newlyUnlocked.push(achievement);
+      unlocked.push(achievement);
 
     }
 
   });
 
-  return newlyUnlocked;
+  return unlocked;
 
 }
 
@@ -1250,6 +1408,19 @@ let busy = false;
 let startingHighScore = 0;
 let newlyUnlocked = [];
 
+// OVER THE TOP ROPE STATE
+
+const ropeSpeed = 1500;
+
+let ropeWidth = 30;
+let ropeActive = false;
+let ropeRunning = false;
+let ropeResolving = false;
+let ropeStart = 0;
+let ropeFrame = 0;
+let ropeTimer = 0;
+let nextOpponentTimer = 0;
+
 // HANDLE INTERRUPTED RUMBLES
 
 if (saved.inProgress) {
@@ -1307,6 +1478,10 @@ function showSetup() {
 
   active = false;
   busy = false;
+
+  clearTimeout(nextOpponentTimer);
+
+  closeRopeChallenge();
 
   const cycleCompleted = completeRosterCycle();
 
@@ -1424,6 +1599,10 @@ function startRumble() {
     return;
   }
 
+  clearTimeout(nextOpponentTimer);
+
+  closeRopeChallenge();
+
   saved.used.push(player.name);
 
   saved.played++;
@@ -1472,6 +1651,8 @@ function startRumble() {
 
 function showOpponent() {
 
+  closeRopeChallenge();
+
   const opponent = opponents[current];
 
   $("eliminations").textContent =
@@ -1510,14 +1691,11 @@ function answer(choice) {
 
   const opponent = opponents[current];
 
+  // TIED TOTALS TRIGGER THE NEW CHALLENGE
+
   if (player.total === opponent.total) {
 
-    finishRumble(
-      "DOUBLE ELIMINATION",
-      "YOU AND " + opponent.name.toUpperCase() +
-      " BOTH HAD " + formatTotal(player.total) +
-      " HISTORICAL ELIMINATIONS."
-    );
+    openRopeChallenge();
 
     return;
 
@@ -1540,6 +1718,19 @@ function answer(choice) {
 
   }
 
+  eliminateOpponent(false);
+
+}
+
+// SUCCESSFUL ELIMINATION
+// SHARED BY NORMAL ANSWERS AND ROPE CHALLENGES
+
+function eliminateOpponent(ropeWin = false) {
+
+  if (!active) return;
+
+  const opponent = opponents[current];
+
   score++;
 
   saved.careerScore++;
@@ -1558,7 +1749,9 @@ function answer(choice) {
 
   $("feedback").textContent =
     opponent.name.toUpperCase() +
-    " ELIMINATED!";
+    (ropeWin
+      ? " ELIMINATED OVER THE TOP ROPE!"
+      : " ELIMINATED!");
 
   current++;
 
@@ -1576,7 +1769,7 @@ function answer(choice) {
 
   saveProgress();
 
-  setTimeout(() => {
+  nextOpponentTimer = setTimeout(() => {
 
     if (!active) return;
 
@@ -1588,6 +1781,277 @@ function answer(choice) {
 
 }
 
+// OVER THE TOP ROPE DIFFICULTY
+
+function getRopeDifficulty() {
+
+  if (score < 5) {
+    return {name: "EASY", width: 30};
+  }
+
+  if (score < 10) {
+    return {name: "NORMAL", width: 25};
+  }
+
+  if (score < 15) {
+    return {name: "HARD", width: 20};
+  }
+
+  if (score < 20) {
+    return {name: "EXPERT", width: 15};
+  }
+
+  if (score < 25) {
+    return {name: "EXTREME", width: 10};
+  }
+
+  return {name: "LEGENDARY", width: 5};
+
+}
+
+// OPEN OVER THE TOP ROPE CHALLENGE
+
+function openRopeChallenge() {
+
+  const opponent = opponents[current];
+
+  const difficulty = getRopeDifficulty();
+
+  ropeWidth = difficulty.width;
+
+  ropeActive = true;
+  ropeRunning = false;
+  ropeResolving = false;
+  busy = true;
+
+  $("answer-buttons").hidden = true;
+
+  $("rumble-question").hidden = true;
+
+  $("rope-challenge").hidden = false;
+
+  $("rope-matchup").textContent =
+    player.name.toUpperCase() +
+    " VS " +
+    opponent.name.toUpperCase();
+
+  $("rope-difficulty").textContent =
+    difficulty.name + " DIFFICULTY";
+
+  $("rope-zone-label").textContent =
+    "GREEN ZONE: " + ropeWidth + "%";
+
+  $("rope-green").style.width =
+    ropeWidth + "%";
+
+  $("rope-green").style.left =
+    (50 - ropeWidth / 2) + "%";
+
+  $("rope-marker").style.left = "0%";
+
+  $("rope-status").style.color =
+    "#ffcc00";
+
+  $("rope-status").textContent =
+    "EQUAL TOTALS! FIGHT FOR SURVIVAL!";
+
+  $("rope-push").disabled = false;
+
+  $("rope-push").textContent =
+    "START CHALLENGE";
+
+  $("feedback").textContent = "";
+
+  $("rope-challenge").scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+
+}
+
+// MARKER MOVEMENT
+// 1.5 SECONDS PER DIRECTION
+
+function ropePosition(time) {
+
+  const phase =
+    (Math.max(0, time - ropeStart) / ropeSpeed) % 2;
+
+  return (
+    phase <= 1 ? phase : 2 - phase
+  ) * 100;
+
+}
+
+function animateRope(time) {
+
+  if (!ropeRunning || !ropeActive) return;
+
+  $("rope-marker").style.left =
+    ropePosition(time) + "%";
+
+  ropeFrame =
+    requestAnimationFrame(animateRope);
+
+}
+
+// START OR RETRY CHALLENGE
+
+function startRopeMeter() {
+
+  if (!active || !ropeActive || ropeResolving) {
+    return;
+  }
+
+  ropeRunning = true;
+
+  ropeStart = performance.now();
+
+  $("rope-marker").style.left = "0%";
+
+  $("rope-status").style.color = "white";
+
+  $("rope-status").textContent =
+    "STOP THE MARKER IN THE GREEN!";
+
+  $("rope-push").textContent = "PUSH!";
+
+  ropeFrame =
+    requestAnimationFrame(animateRope);
+
+}
+
+// CLOSE CHALLENGE
+
+function closeRopeChallenge() {
+
+  ropeActive = false;
+  ropeRunning = false;
+  ropeResolving = false;
+
+  cancelAnimationFrame(ropeFrame);
+
+  clearTimeout(ropeTimer);
+
+  $("rope-challenge").hidden = true;
+
+  $("answer-buttons").hidden = false;
+
+  $("rumble-question").hidden = false;
+
+  $("rope-push").disabled = false;
+
+}
+
+// PROCESS PUSH BUTTON
+
+function pushRope() {
+
+  if (!active || !ropeActive || ropeResolving) {
+    return;
+  }
+
+  if (!ropeRunning) {
+
+    startRopeMeter();
+
+    return;
+
+  }
+
+  const position =
+    ropePosition(performance.now());
+
+  ropeRunning = false;
+
+  cancelAnimationFrame(ropeFrame);
+
+  $("rope-marker").style.left =
+    position + "%";
+
+  const greenStart =
+    50 - ropeWidth / 2;
+
+  const greenEnd =
+    50 + ropeWidth / 2;
+
+  // GREEN: ELIMINATE OPPONENT
+
+  if (
+    position >= greenStart &&
+    position <= greenEnd
+  ) {
+
+    ropeResolving = true;
+
+    $("rope-status").style.color =
+      "#39ff14";
+
+    $("rope-status").textContent =
+      "OPPONENT ELIMINATED! +1 POINT";
+
+    $("rope-push").disabled = true;
+
+    // CREDIT THE ELIMINATION IMMEDIATELY
+
+    eliminateOpponent(true);
+
+    // SHOW SUCCESS BEFORE NEXT ENTRANT
+
+    return;
+
+  }
+
+  // YELLOW: UNLIMITED RETRIES
+  // SAME GREEN ZONE AND SAME SPEED
+
+  if (
+    position >= 30 &&
+    position <= 70
+  ) {
+
+    $("rope-status").style.color =
+      "#ffcc00";
+
+    $("rope-status").textContent =
+      "STILL HANGING ON! TRY AGAIN!";
+
+    $("rope-push").textContent =
+      "TRY AGAIN";
+
+    return;
+
+  }
+
+  // RED: DOUBLE ELIMINATION
+
+  ropeResolving = true;
+
+  $("rope-status").style.color =
+    "#ff4444";
+
+  $("rope-status").textContent =
+    "DOUBLE ELIMINATION!";
+
+  $("rope-push").disabled = true;
+
+  ropeTimer = setTimeout(() => {
+
+    if (!active || !ropeActive) return;
+
+    const opponent = opponents[current];
+
+    finishRumble(
+      "DOUBLE ELIMINATION",
+      "YOU AND " +
+      opponent.name.toUpperCase() +
+      " BOTH WENT OVER THE TOP ROPE."
+    );
+
+  }, 650);
+
+}
+
 // FINISH RUMBLE
 
 function finishRumble(title, reason, won = false) {
@@ -1596,6 +2060,10 @@ function finishRumble(title, reason, won = false) {
 
   active = false;
   busy = false;
+
+  clearTimeout(nextOpponentTimer);
+
+  closeRopeChallenge();
 
   saved.inProgress = false;
 
@@ -1694,6 +2162,10 @@ $("more-button").addEventListener(
 
 $("less-button").addEventListener(
   "click", () => answer("less")
+);
+
+$("rope-push").addEventListener(
+  "click", pushRope
 );
 
 $("continue-button").addEventListener(
